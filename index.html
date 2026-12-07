@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lernapp</title>
+  <meta name="theme-color" content="#16110d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Lernapp">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/favicon.png">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div id="topLeft"></div>
+    <h1 id="viewTitle">Lernapp</h1>
+    <div id="topAction"></div>
+  </header>
+
+  <main id="view" aria-live="polite"></main>
+
+  <div id="answerBar" class="answer-bar" hidden></div>
+
+  <nav class="tabbar" aria-label="Hauptnavigation">
+    <button data-tab="faecher" class="tab"><span class="ti" data-icon="book"></span><span>Fächer</span></button>
+    <button data-tab="lernen" class="tab"><span class="ti" data-icon="play"></span><span>Lernen</span></button>
+    <button data-tab="termine" class="tab"><span class="ti" data-icon="calendar"></span><span>Termine</span></button>
+    <button data-tab="mehr" class="tab"><span class="ti" data-icon="more"></span><span>Mehr</span></button>
+  </nav>
+
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true">
+      <div class="sheet-grip"></div>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/katex/auto-render.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

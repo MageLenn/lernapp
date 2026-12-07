@@ -1,0 +1,38 @@
+{
+  "id": "beispiel",
+  "name": "Beispiel",
+  "color": "#f97316",
+  "exams": [
+    { "id": "ka1", "title": "1. Klassenarbeit", "date": "2027-01-20", "topic": "Satz des Pythagoras und Grundbegriffe" }
+  ],
+  "cards": [
+    {
+      "id": "b001",
+      "type": "qa",
+      "front": "Wie lautet der Satz des Pythagoras?",
+      "back": "$$a^2 + b^2 = c^2$$\nc ist die **Hypotenuse**, also die Seite gegenüber dem rechten Winkel.",
+      "image": "img/beispiel/dreieck.svg",
+      "exams": ["ka1"]
+    },
+    {
+      "id": "b002",
+      "type": "hint",
+      "front": "Ein rechtwinkliges Dreieck hat die Katheten 3 cm und 4 cm. Wie lang ist die Hypotenuse?",
+      "hint": "Setz in $c = \\sqrt{a^2 + b^2}$ ein.",
+      "exams": ["ka1"]
+    },
+    {
+      "id": "b003",
+      "type": "text",
+      "front": "Hypotenuse",
+      "exams": ["ka1"]
+    },
+    {
+      "id": "b004",
+      "type": "qa",
+      "front": "Was heißt **the weather** auf Deutsch?",
+      "back": "das Wetter",
+      "hint": "Es geht um Sonne, Regen und Wolken."
+    }
+  ]
+}
