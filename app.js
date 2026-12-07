@@ -690,7 +690,15 @@
     catch { toast("Speicher nicht verfügbar, Daten werden nicht gesichert"); }
     render();
     await loadRepo(); render();
-    if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      // New version: the new service worker takes over, then the page reloads once so the new app code runs.
+      const hadCtrl = !!navigator.serviceWorker.controller; let reloaded = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadCtrl && !reloaded && !ui.session) { reloaded = true; location.reload(); } });
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((r) => {
+        r.update().catch(() => {});
+        document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") r.update().catch(() => {}); });
+      }).catch(() => {});
+    }
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") save(true); });
