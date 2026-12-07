@@ -1,3 +1,6 @@
 {
-  "files": ["beispiel.json"]
+  "files": [
+    "beispiel.json",
+    "git.json"
+  ]
 }

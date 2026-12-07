@@ -1,0 +1,2188 @@
+{
+ "id": "git",
+ "name": "GIT",
+ "color": "#f97316",
+ "exams": [
+  {
+   "id": "git",
+   "title": "KA GIT-Teil",
+   "date": "2026-12-09",
+   "topic": "Demontage, Mainboard, Anschlüsse, Standard vs. Anschluss (USB-C/Thunderbolt), Von Neumann + Zyklus, BIOS/UEFI, Chipsatz, Bussysteme, Adressbusbreite, Einheiten, Übertragungsdauer, PCI/PCIe, CPU-MC, Cache, RAM"
+  },
+  {
+   "id": "et",
+   "title": "KA E-Technik-Teil",
+   "date": "2026-12-09",
+   "topic": "Kap. 1–6: Stromkreis, Ladung, Spannung, Einheiten/Vorsätze, Ohmsches Gesetz, Reihen- und Parallelschaltung, Kirchhoff"
+  }
+ ],
+ "cards": [
+  {
+   "id": "g001",
+   "type": "qa",
+   "front": "Was musst du **vor** dem Öffnen eines PCs tun?",
+   "back": "1. PC herunterfahren, **Netzstecker ziehen** (Netzteilschalter aus)\n2. Power-Taste kurz drücken → Restspannung entladen\n3. **ESD-Schutz**: Antistatikarmband oder Gehäuse/Heizkörper anfassen (erden)\n4. Betriebsanleitung lesen, Arbeitsplatz frei, passendes Werkzeug",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g002",
+   "type": "qa",
+   "front": "Worauf achtest du **während** der Demontage eines PCs?",
+   "back": "- Bauteile nur am Rand anfassen, keine Kontakte/Pins berühren\n- Schrauben sortiert ablegen, vorher **Fotos** von Kabeln machen\n- Stecker am Stecker ziehen, nicht am Kabel\n- Verriegelungen lösen (RAM-Clips, PCIe-Haken, CPU-Hebel)\n- Bauteile in **Antistatikbeutel** legen\n- Keine Gewalt anwenden",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g003",
+   "type": "qa",
+   "front": "Was bedeutet **ESD** und warum ist es bei der Montage wichtig?",
+   "back": "**E**lectro**s**tatic **D**ischarge = elektrostatische Entladung.\nDein Körper kann sich aufladen; ein Funke (auch unbemerkt) kann Chips auf Mainboard, RAM oder CPU zerstören.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g004",
+   "type": "qa",
+   "front": "In welcher Reihenfolge baust du Festplatte, Arbeitsspeicher und CPU aus?",
+   "back": "Strom weg & ESD-Schutz → Gehäuse öffnen → Kabel abziehen\n- **Festplatte**: SATA-Daten- + Stromkabel ab, Schrauben/Schienen lösen\n- **RAM**: Clips an den Enden aufdrücken, Modul gerade herausziehen\n- **CPU**: Lüfter/Kühler abschrauben, Wärmeleitpaste beachten, Sockelhebel öffnen, CPU gerade heraus (nicht an Pins fassen)",
+   "hint": "Erst Kabel, dann Laufwerke, dann RAM, dann Kühler + CPU.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g005",
+   "type": "qa",
+   "front": "Was musst du beim Wiedereinbau der CPU beachten?",
+   "back": "Markierung (Dreieck/Kerbe) an CPU und Sockel ausrichten, ohne Druck einsetzen, Hebel schließen, **neue Wärmeleitpaste** auftragen, Kühler gleichmäßig festziehen und Lüfter an CPU_FAN anschließen.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g006",
+   "type": "qa",
+   "front": "Wo findest du zusätzliche technische Infos zu PC-System und Mainboard?",
+   "back": "In der Betriebsanleitung/dem Handbuch bzw. Datenblatt des Herstellers (oft online auf der Herstellerseite, Mainboardbezeichnung steht auf der Platine).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g007",
+   "type": "qa",
+   "front": "Was ist das Mainboard und welche Aufgabe hat es?",
+   "back": "Hauptplatine (Motherboard) = \"Herz\" des PCs. Sie verbindet alle Komponenten über **Leiterbahnen** (dünne Kupferleitungen auf mehrlagiger Platine, PCB). Ausstattung bestimmt Leistung und Erweiterbarkeit; welche CPUs passen, hängt von **Sockel und Chipsatz** ab.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g008",
+   "type": "qa",
+   "front": "Was legt der **Formfaktor** eines Mainboards fest?",
+   "back": "Größe, Befestigungslöcher, Position der Bauteile/Anschlüsse → Mainboard passt in passende Gehäuse.\nBeispiele: **ATX** 305 × 244 mm, **microATX** 244 × 244 mm, **Mini-ITX** 170 × 170 mm.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g009",
+   "type": "qa",
+   "front": "Mainboard-Bauteil: **RAM-Steckplätze (DIMM-Slots)** – wofür ist es da?",
+   "back": "Nehmen die Arbeitsspeichermodule auf.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g010",
+   "type": "qa",
+   "front": "Mainboard-Bauteil: **CPU-Sockel** – wofür ist es da?",
+   "back": "Hier sitzt der Prozessor (z. B. LGA1150); Sockel muss zur CPU passen.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g011",
+   "type": "qa",
+   "front": "Mainboard-Bauteil: **4/8-Pin-CPU-Stromanschluss (ATX12V)** – wofür ist es da?",
+   "back": "Zusätzliche 12-V-Versorgung für die CPU vom Netzteil. (Im Unterricht als „SATA-Stromversorgung“ beschriftet.)",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g012",
+   "type": "qa",
+   "front": "Mainboard-Bauteil: **PCIe-x4-Slot** – wofür ist es da?",
+   "back": "Erweiterungssteckplatz für Karten mit 4 Lanes (z. B. NVMe-Adapter, Netzwerkkarte).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g013",
+   "type": "qa",
+   "front": "Mainboard-Bauteil: **Peripherie-Anschlüsse (I/O-Panel)** – wofür ist es da?",
+   "back": "Äußere Schnittstellen hinten: USB, LAN, Audio, Grafik.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g014",
+   "type": "qa",
+   "front": "Mainboard-Bauteil: **24-Pin-Mainboard-Stromanschluss (ATX)** – wofür ist es da?",
+   "back": "Hauptstromversorgung des Mainboards vom Netzteil.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g015",
+   "type": "qa",
+   "front": "Mainboard-Bauteil: **CMOS-Batterie (Knopfzelle)** – wofür ist es da?",
+   "back": "Versorgt Echtzeituhr und CMOS/BIOS-Einstellungen, wenn der PC aus ist.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g016",
+   "type": "qa",
+   "front": "Mainboard-Bauteil: **Parallel-Port-/COM-Header** – wofür ist es da?",
+   "back": "Interner Anschluss für ältere Schnittstellen (z. B. Drucker, seriell).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g017",
+   "type": "qa",
+   "front": "Mainboard-Bauteil: **PCIe-x1-Slot** – wofür ist es da?",
+   "back": "Kleiner Erweiterungssteckplatz mit 1 Lane (z. B. WLAN-, Soundkarte).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g018",
+   "type": "qa",
+   "front": "Mainboard-Bauteil: **Super-I/O-Chip** – wofür ist es da?",
+   "back": "Steuert langsame Schnittstellen wie PS/2, seriell, parallel, Lüfter/Temperatur.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g019",
+   "type": "qa",
+   "front": "Mainboard-Bauteil: **Chipsatz** – wofür ist es da?",
+   "back": "Steuerzentrale: regelt Datenverkehr zwischen CPU, Speicher und Anschlüssen (USB, SATA, PCIe).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g020",
+   "type": "qa",
+   "front": "Mainboard-Bauteil: **SATA-Anschlüsse** – wofür ist es da?",
+   "back": "Für Festplatten, SSDs und optische Laufwerke (Datenkabel).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g021",
+   "type": "qa",
+   "front": "Mainboard-Bauteil: **Frontpanel-Header** – wofür ist es da?",
+   "back": "Anschluss für Power-/Reset-Taster und LEDs des Gehäuses.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g022",
+   "type": "qa",
+   "front": "Mainboard-Bauteil: **USB-3.0-Front-Header** – wofür ist es da?",
+   "back": "Interner Anschluss für die USB-3.0-Buchsen vorne am Gehäuse.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g023",
+   "type": "qa",
+   "front": "Mainboard-Bauteil: **Lüfteranschluss (FAN)** – wofür ist es da?",
+   "back": "Strom und Drehzahlsteuerung für CPU- oder Gehäuselüfter.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g024",
+   "type": "qa",
+   "front": "Woran erkennst du auf dem Mainboard den Chipsatz?",
+   "back": "Flacher, quadratischer Chip, meist unter einem passiven Kühlkörper, in der Nähe der Steckplätze/SATA-Anschlüsse (z. B. Intel B85).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g025",
+   "type": "qa",
+   "front": "Anschluss **PS/2**: Wie sieht er aus, wofür ist er und ist er noch aktuell?",
+   "back": "Rund, 6-polig, lila = Tastatur, grün = Maus.\nStatus: **veraltet**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g026",
+   "type": "qa",
+   "front": "Anschluss **USB 2.0 Typ A**: Wie sieht er aus, wofür ist er und ist er noch aktuell?",
+   "back": "Flach, rechteckig, innen meist schwarz/weiß; Maus, Tastatur, Drucker.\nStatus: **aktuell**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g027",
+   "type": "qa",
+   "front": "Anschluss **USB 3.x Typ A**: Wie sieht er aus, wofür ist er und ist er noch aktuell?",
+   "back": "Wie USB 2.0, innen **blau** (oder rot/türkis); externe SSD, USB-Stick.\nStatus: **aktuell**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g028",
+   "type": "qa",
+   "front": "Anschluss **RS-232 (serieller COM-Port)**: Wie sieht er aus, wofür ist er und ist er noch aktuell?",
+   "back": "D-Sub, 9-polig, Stifte; Kassensysteme, Industriegeräte, Konsolenkabel.\nStatus: **veraltet**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g029",
+   "type": "qa",
+   "front": "Anschluss **DVI (DVI-D Dual Link)**: Wie sieht er aus, wofür ist er und ist er noch aktuell?",
+   "back": "Breit, weiß, viele Pins; digitales Bild zum Monitor.\nStatus: **veraltet**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g030",
+   "type": "qa",
+   "front": "Anschluss **VGA (D-Sub 15)**: Wie sieht er aus, wofür ist er und ist er noch aktuell?",
+   "back": "Blau, 15 Pins in 3 Reihen; **analoges** Bild zum Monitor/Beamer.\nStatus: **veraltet**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g031",
+   "type": "qa",
+   "front": "Anschluss **RJ45 (Ethernet/LAN)**: Wie sieht er aus, wofür ist er und ist er noch aktuell?",
+   "back": "Netzwerkkabel mit Rastnase; kabelgebundenes Netzwerk.\nStatus: **aktuell**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g032",
+   "type": "qa",
+   "front": "Anschluss **Audio 3,5 mm Klinke**: Wie sieht er aus, wofür ist er und ist er noch aktuell?",
+   "back": "Rosa = Mikrofon (Eingang), Grün = Lautsprecher/Kopfhörer (Ausgang), Blau = Line-In.\nStatus: **aktuell**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g033",
+   "type": "qa",
+   "front": "Anschluss **HDMI**: Wie sieht er aus, wofür ist er und ist er noch aktuell?",
+   "back": "Trapezförmig; digitales Bild + Ton zu Monitor/TV.\nStatus: **aktuell**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g034",
+   "type": "qa",
+   "front": "Anschluss **DisplayPort**: Wie sieht er aus, wofür ist er und ist er noch aktuell?",
+   "back": "Eine abgeschrägte Ecke; digitales Bild + Ton, v. a. PC-Monitore.\nStatus: **aktuell**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g035",
+   "type": "qa",
+   "front": "Anschluss **USB Typ C**: Wie sieht er aus, wofür ist er und ist er noch aktuell?",
+   "back": "Klein, oval, **verdrehsicher**; Daten, Bild, Strom (je nach Standard).\nStatus: **aktuell**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g036",
+   "type": "qa",
+   "front": "Welche Farben haben die 3,5-mm-Audiobuchsen am PC?",
+   "back": "Rosa = Mikrofon\nGrün = Lautsprecher/Kopfhörer (Line-Out)\nBlau = Line-In",
+   "hint": "Rosa wie ein Mund (rein), grün wie „go“ (raus).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g037",
+   "type": "qa",
+   "front": "Was ist der Unterschied zwischen **analoger** und **digitaler** Bildübertragung? Nenne je einen Anschluss.",
+   "back": "Analog: Signal als stufenlos veränderliche Spannung → störanfälliger (VGA).\nDigital: Signal als 0/1 → verlustfrei, störsicherer (DVI-D, HDMI, DisplayPort).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g038",
+   "type": "qa",
+   "front": "Was ist der Unterschied zwischen einem **Standard (Protokoll)** und einem **Anschluss (Steckerbauform)**?",
+   "back": "**Anschluss/Baustandard** = mechanische Form von Stecker/Buchse (z. B. USB Typ A, Typ C).\n**Standard/Protokoll** = Regeln der Übertragung: Geschwindigkeit, Signale (z. B. USB 2.0, USB 3.2, Thunderbolt 4, DisplayPort).\nGleiche Buchse heißt **nicht** gleiche Fähigkeit!",
+   "hint": "Denk an USB-C: eine Bauform, viele Protokolle.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g039",
+   "type": "qa",
+   "front": "USB-C und Thunderbolt: Was ist Baustandard und was Protokoll?",
+   "back": "**USB-C** = Steckerbauform (Baustandard).\n**Thunderbolt** (3/4/5) = Übertragungsprotokoll, das die USB-C-Buchse nutzt.\nÜber USB-C können auch USB 2.0, USB 3.2, USB4 oder DisplayPort laufen. Thunderbolt-Ports erkennt man am **Blitz-Symbol**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g040",
+   "type": "qa",
+   "front": "Nenne die USB-Standards mit ihrer maximalen Datenrate.",
+   "back": "USB 1.0: 1,5 Mbit/s (Low Speed)\nUSB 1.1: 12 Mbit/s (Full Speed)\nUSB 2.0: 480 Mbit/s (Hi-Speed)\nUSB 3.0 = 3.2 Gen 1: 5 Gbit/s\nUSB 3.1 Gen 2 = 3.2 Gen 2: 10 Gbit/s\nUSB 3.2 Gen 2x2: 20 Gbit/s\nUSB4: 40 Gbit/s (USB4 v2: 80 Gbit/s)",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g041",
+   "type": "qa",
+   "front": "Welche USB-Steckertypen gibt es?",
+   "back": "Typ A (flach, PC-Seite), Typ B (quadratisch, Drucker), Mini-USB, Micro-USB (ältere Handys), **Typ C** (klein, verdrehsicher, aktuell).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g042",
+   "type": "qa",
+   "front": "Was kennzeichnet **Thunderbolt**?",
+   "back": "- Von Intel (mit Apple) entwickelt\n- Bündelt **PCIe + DisplayPort** (+ USB) in einem Kabel\n- TB3/TB4: 40 Gbit/s, TB5: 80 Gbit/s\n- seit TB3 mit **USB-C-Stecker**\n- **Daisy Chain** (Geräte hintereinander), Stromversorgung, externe Grafikkarten/Docks",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g043",
+   "type": "qa",
+   "front": "Was bedeutet **Hot-Plugging**? Können USB und Thunderbolt das?",
+   "back": "Geräte im **laufenden Betrieb** an- und abstecken, ohne Neustart; das System erkennt sie automatisch.\nJa, **USB und Thunderbolt** unterstützen Hot-Plugging.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g044",
+   "type": "qa",
+   "front": "Was ist ein **USB-Hub**?",
+   "back": "Ein Verteiler, der aus einem USB-Anschluss mehrere macht. An einen USB-Host-Controller können bis zu **127 Geräte** angeschlossen werden.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g045",
+   "type": "qa",
+   "front": "USB, Thunderbolt, PCIe: seriell oder parallel?",
+   "back": "Alle drei übertragen **seriell**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g046",
+   "type": "qa",
+   "front": "Was ist ein **Chipsatz**?",
+   "back": "Gruppe zusammengehöriger integrierter Schaltkreise auf dem Mainboard = **Steuerzentrale**, die den Datenverkehr zwischen CPU, Speicher und Anschlüssen regelt.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g047",
+   "type": "qa",
+   "front": "Welche Hauptaufgaben hat der Chipsatz?",
+   "back": "- Kommunikation zwischen CPU, Speicher und Anschlüssen steuern\n- Anschlüsse verwalten: USB, SATA, PCIe-Lanes\n- Kompatibilität prüfen, Übertaktung erlauben/sperren\n- Lüfter/Energie mit steuern",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g048",
+   "type": "qa",
+   "front": "Was waren **Northbridge** und **Southbridge**?",
+   "back": "**Northbridge**: schnelle Komponenten – verband CPU mit RAM und Grafik (PCIe/AGP).\n**Southbridge**: langsamere Ein-/Ausgabe – USB, SATA, Audio, PCI; mit der Northbridge verbunden.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g049",
+   "type": "qa",
+   "front": "Klassisches Layout vs. moderner Chipsatz – was ist der Unterschied?",
+   "back": "Klassisch: viele Einzelchips mit je einer Aufgabe, Northbridge + Southbridge.\nModern: Aufgaben der **Northbridge sind in die CPU gewandert** (Speichercontroller, PCIe für Grafik). CPU spricht direkt mit RAM und PCIe; übrig bleibt ein Chip (Intel: PCH). Bei SoCs alles auf einem Chip.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g050",
+   "type": "qa",
+   "front": "Nenne Vorteile moderner Chipsätze gegenüber klassischen Layouts.",
+   "back": "Höhere Leistung (kürzere Wege zur CPU), effizienter, weniger Platz, weniger Wärme, weniger fehleranfällig, günstiger herzustellen.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g051",
+   "type": "qa",
+   "front": "Warum muss der Chipsatz zur CPU passen?",
+   "back": "Chipsatz und Sockel bestimmen, welche CPUs unterstützt werden. Passen sie nicht zusammen, startet der PC nicht oder Funktionen fehlen (z. B. kein Übertakten).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g052",
+   "type": "qa",
+   "front": "Was ist ein **Bussystem**?",
+   "back": "Gemeinsame Verbindung (elektrische Leitungen) zwischen CPU, Chipsatz, Controllern, Arbeitsspeicher und Ein-/Ausgabe, über die Daten ausgetauscht werden.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g053",
+   "type": "qa",
+   "front": "Aus welchen drei Bussen besteht ein paralleler Systembus?",
+   "back": "**Datenbus** – überträgt die Daten\n**Adressbus** – überträgt Speicher-/Geräteadressen\n**Steuerbus** – überträgt Steuersignale (Lesen/Schreiben, Interrupts)",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g054",
+   "type": "qa",
+   "front": "Wofür ist der **Adressbus** zuständig?",
+   "back": "Überträgt die Adresse des Speicherplatzes bzw. Geräts, auf das zugegriffen wird. Anzahl Leitungen = **Adressbusbreite** → bestimmt, wie viel Speicher adressierbar ist. Er ist **unidirektional** (CPU → Speicher).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g055",
+   "type": "qa",
+   "front": "Wofür ist der **Datenbus** zuständig?",
+   "back": "Überträgt die eigentlichen Daten zwischen CPU, RAM und Peripherie (bidirektional). Datenbusbreite (8, 16, 32, 64 Bit) = wie viele Bits **gleichzeitig** übertragen werden. 64 Bit = 8 Byte pro Takt.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g056",
+   "type": "qa",
+   "front": "Wofür ist der **Steuerbus** zuständig?",
+   "back": "Überträgt Steuersignale, z. B. Read/Write (lesen/schreiben), Takt und **Interrupts** (Unterbrechungsanforderung, z. B. von Tastatur oder Maus).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g057",
+   "type": "qa",
+   "front": "Datenbusbreite vs. Adressbusbreite – was ist der Unterschied?",
+   "back": "Datenbusbreite: wie viele Bits **gleichzeitig übertragen** werden.\nAdressbusbreite: wie viele **Speicheradressen** unterschieden werden können ($2^n$).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g058",
+   "type": "qa",
+   "front": "Wie funktioniert ein **paralleler** Bus, wie ein **serieller**?",
+   "back": "Parallel: mehrere Bits (ein Datenwort) **gleichzeitig** über mehrere Leitungen.\nSeriell: Bits **nacheinander** über eine Leitung (bzw. ein Leitungspaar); Adresse, Steuerung und Daten laufen hintereinander.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g059",
+   "type": "qa",
+   "front": "Warum geht der Trend von paralleler zu **serieller** Übertragung?",
+   "back": "Parallel bei hohem Takt: **Laufzeitunterschiede** (Bits kommen nicht gleichzeitig an), **Übersprechen** zwischen Leitungen, viele Leiterbahnen/Platz, nur wenige cm Länge, Bus wird geteilt.\nSeriell: wenige Leitungen, sehr hohe Taktraten möglich, Punkt-zu-Punkt, mehrere Links bündelbar.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g060",
+   "type": "qa",
+   "front": "Was ist ein **Link** bei seriellen Bussen? Halb- oder vollduplex?",
+   "back": "Busverbindung zwischen zwei Teilnehmern. 1 Adernpaar = **halbduplex**, 2 Adernpaare (Senden + Empfangen) = **vollduplex**. Mehrere Links können parallel geschaltet werden (z. B. PCIe x16).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g061",
+   "type": "qa",
+   "front": "In welcher Einheit gibt man Datenraten von parallelen bzw. seriellen Bussen an?",
+   "back": "Parallel meist in **Byte/s** (MByte/s, GByte/s), seriell in **bit/s** (Mbit/s, Gbit/s).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g062",
+   "type": "qa",
+   "front": "Ordne zu: FSB, QPI, PCI, PCIe, USB – parallel oder seriell?",
+   "back": "FSB (Front Side Bus, CPU↔Northbridge): parallel\nQPI (CPU↔Chipsatz): seriell\nPCI: parallel (bis 4 Geräte teilen sich den Bus)\nPCIe: seriell (1 Gerät pro Anschluss)\nUSB: seriell (bis 127 Geräte)",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g063",
+   "type": "qa",
+   "front": "Wie berechnest du den maximal adressierbaren Speicher aus der Adressbusbreite?",
+   "back": "$$\\text{Speicherplätze} = 2^{n}$$\nn = Anzahl Adressleitungen. Bei 1 Byte pro Adresse ist das Ergebnis in **Byte**.",
+   "hint": "Jede Leitung kann 0 oder 1 sein → 2 Möglichkeiten pro Leitung.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g064",
+   "type": "qa",
+   "front": "Adressbus mit **32 Leitungen**: Wie viel Speicher ist adressierbar?",
+   "back": "$2^{32}$ Byte = 4.294.967.296 Byte = **4 GiB**",
+   "hint": "$2^{30}$ = 1 Gi, also $2^{32} = 2^2 \\cdot 2^{30}$",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g065",
+   "type": "qa",
+   "front": "Adressbus mit **16 Leitungen**: Wie viel Speicher ist adressierbar?",
+   "back": "$2^{16}$ = 65.536 Byte = **64 KiB**",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g066",
+   "type": "qa",
+   "front": "Adressbus mit **20 Leitungen**: Wie viel Speicher ist adressierbar?",
+   "back": "$2^{20}$ = 1.048.576 Byte = **1 MiB**",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g067",
+   "type": "qa",
+   "front": "Adressbus mit **36 Leitungen**: Wie viel Speicher ist adressierbar?",
+   "back": "$2^{36} = 2^6 \\cdot 2^{30}$ Byte = **64 GiB**",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g068",
+   "type": "qa",
+   "front": "Wie viele Adressleitungen braucht man für **8 GiB** Speicher?",
+   "back": "8 GiB = $2^3 \\cdot 2^{30} = 2^{33}$ Byte → **33 Adressleitungen**",
+   "hint": "Schreibe 8 GiB als Zweierpotenz.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g069",
+   "type": "qa",
+   "front": "Warum konnte ein 32-Bit-System nur ca. 4 GB RAM nutzen?",
+   "back": "32-Bit-Adressen → $2^{32}$ Byte = 4 GiB adressierbar. Mehr Speicher kann nicht angesprochen werden. 64-Bit-Systeme haben diese Grenze praktisch nicht.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g070",
+   "type": "qa",
+   "front": "Dezimal-Präfixe (SI): Wofür stehen k, M, G, T?",
+   "back": "k = $10^3$, M = $10^6$, G = $10^9$, T = $10^{12}$",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g071",
+   "type": "qa",
+   "front": "Binär-Präfixe (IEC): Wofür stehen Ki, Mi, Gi, Ti?",
+   "back": "Ki = $2^{10}$ = 1024\nMi = $2^{20}$ = 1.048.576\nGi = $2^{30}$ = 1.073.741.824\nTi = $2^{40}$",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g072",
+   "type": "qa",
+   "front": "b oder B – was ist was? Wie rechnest du um?",
+   "back": "b = **bit**, B = **Byte**. 1 Byte = 8 bit → von Byte zu bit **· 8**, von bit zu Byte **: 8**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g073",
+   "type": "qa",
+   "front": "Rechne um: **100 Mbit/s** in MB/s",
+   "back": "100 Mbit/s : 8 = **12,5 MB/s**",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g074",
+   "type": "qa",
+   "front": "Rechne um: **1 GiB** in Byte und in bit",
+   "back": "1 GiB = $2^{30}$ B = 1.073.741.824 B\n· 8 = **8.589.934.592 bit**",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g075",
+   "type": "qa",
+   "front": "Rechne um: **500 GB** in GiB",
+   "back": "$\\frac{500 \\cdot 10^9}{2^{30}}$ ≈ **465,66 GiB**",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g076",
+   "type": "qa",
+   "front": "Rechne um: **1 TiB** in TB",
+   "back": "$\\frac{2^{40}}{10^{12}}$ ≈ **1,0995 TB**",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g077",
+   "type": "qa",
+   "front": "Ein Kunde hat eine **2-TB-Festplatte** gekauft, Windows zeigt nur **1,82 TB** an. Erkläre mit Rechnung.",
+   "back": "Hersteller rechnen dezimal: 2 TB = $2 \\cdot 10^{12}$ Byte.\nWindows rechnet binär (zeigt TiB, schreibt aber TB):\n$$\\frac{2 \\cdot 10^{12}}{2^{40}} \\approx 1{,}82\\ \\text{TiB}$$\nDie **Byteanzahl ist gleich** (2.000.000.000.000 Byte), nur anders dargestellt. Es fehlt nichts.",
+   "hint": "Dezimal (10^12) vs. binär (2^40).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g078",
+   "type": "qa",
+   "front": "Formel für die Übertragungsdauer?",
+   "back": "$$t = \\frac{\\text{Datenmenge}}{\\text{Datenrate}}$$\nVorher beide in **dieselbe Einheit** bringen (meist bit und bit/s)!",
+   "hint": "Datenmenge oft in Byte (binär), Datenrate in bit/s (dezimal).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g079",
+   "type": "qa",
+   "front": "In welchen Schritten rechnest du eine Übertragungsdauer?",
+   "back": "1. Datenmenge in Byte (GiB → $\\cdot 2^{30}$, MiB → $\\cdot 2^{20}$)\n2. In bit umrechnen ($\\cdot 8$)\n3. Datenrate in bit/s (Mbit/s → $\\cdot 10^6$, Gbit/s → $\\cdot 10^9$)\n4. $t = $ Datenmenge / Datenrate\n5. Runden, ggf. in min + s umrechnen",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g080",
+   "type": "qa",
+   "front": "**2,6 GiB** über **USB 3.0 (5 Gbit/s)** – wie lange dauert es?",
+   "back": "$2{,}6 \\cdot 2^{30}$ B = 2.791.728.742 B\n$\\cdot 8$ = 22.333.829.939 bit\n$$t = \\frac{22.333.829.939\\ \\text{bit}}{5 \\cdot 10^9\\ \\text{bit/s}} \\approx 4{,}47\\ \\text{s}$$",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g081",
+   "type": "qa",
+   "front": "**2,6 GiB** über **PCI (533 MByte/s)** – wie lange dauert es?",
+   "back": "$$t = \\frac{2.791.728.742\\ \\text{B}}{533 \\cdot 10^6\\ \\text{B/s}} \\approx 5{,}24\\ \\text{s}$$\n(hier bleibt man in Byte, weil die Rate in Byte/s gegeben ist)",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g082",
+   "type": "qa",
+   "front": "**2,6 GiB** über **PCIe 2.0 (160 Gbit/s)** – wie lange dauert es?",
+   "back": "$$t = \\frac{22.333.829.939\\ \\text{bit}}{160 \\cdot 10^9\\ \\text{bit/s}} \\approx 0{,}14\\ \\text{s}$$",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g083",
+   "type": "qa",
+   "front": "AP1 2022: **100 MiB** sollen mit **40 Mbit/s** hochgeladen werden. Zeit in Minuten und Sekunden (auf volle Sekunden aufrunden)?",
+   "back": "$$t = \\frac{100 \\cdot 2^{20} \\cdot 8\\ \\text{bit}}{40 \\cdot 10^6\\ \\text{bit/s}} = 20{,}97\\ \\text{s} \\rightarrow 21\\ \\text{s}$$\n= **0 min 21 s**",
+   "hint": "Upload-Rate nehmen, nicht Download!",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g084",
+   "type": "qa",
+   "front": "AP1 2024: **1 GiB** mit Upload **50,02 Mbit/s**. Dauer in min und s (aufrunden)?",
+   "back": "$$t = \\frac{1 \\cdot 2^{30} \\cdot 8\\ \\text{bit}}{50{,}02 \\cdot 10^6\\ \\text{bit/s}} \\approx 171{,}7\\ \\text{s} \\rightarrow 172\\ \\text{s}$$\n= **2 min 52 s**",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g085",
+   "type": "qa",
+   "front": "Welche grundlegende technische Änderung unterscheidet PCI von PCIe?",
+   "back": "PCI: **paralleler** Bus, alle Slots **teilen sich die Bandbreite**.\nPCIe: **serielle Punkt-zu-Punkt-Verbindung**, jeder Slot hat **eigene Lanes**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g086",
+   "type": "qa",
+   "front": "Warum ist PCIe schneller als PCI?",
+   "back": "Bei PCI teilen sich alle Geräte die Bandbreite und der parallele Bus kann wegen Laufzeitunterschieden/Übersprechen nicht hoch getaktet werden.\nBei PCIe hat jedes Gerät eigene Lanes, seriell mit sehr hohem Takt, Lanes bündelbar (x1–x16).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g087",
+   "type": "qa",
+   "front": "Woran erkennst du optisch einen PCIe-x16-Slot im Vergleich zu PCI?",
+   "back": "PCIe x16 ist **länger**, Steg/Kerbe weiter vorne (links), meist schwarz/farbig mit Haltehaken. PCI ist meist **weiß/beige**, Kerbe weiter hinten. Beschriftung auf dem Mainboard (PCIEX16, PCI).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g088",
+   "type": "qa",
+   "front": "Nenne Geräte, die heute per PCIe angeschlossen werden.",
+   "back": "Grafikkarten, NVMe-SSDs, Netzwerkkarten, WLAN-Karten, Capture Cards, Soundkarten.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g089",
+   "type": "qa",
+   "front": "Vor- und Nachteile des alten PCI-Standards?",
+   "back": "**Vorteile**: einheitlicher Standard, Karten automatisch erkannt/konfiguriert (Plug & Play), Burst-Modus, Busmaster-Betrieb (entlastet CPU).\n**Nachteile**: geringe Übertragungsrate, Bandbreite wird geteilt, parallele Leitungen **übersprechen**, viele Leitungen = viel Platz, mehr Wärme.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g090",
+   "type": "qa",
+   "front": "Was ist eine **PCIe-Lane** und woraus besteht sie?",
+   "back": "Eine Lane = **2 differenzielle Leitungspaare**: eines zum **Senden (TX)**, eines zum **Empfangen (RX)** → 4 Leitungen.\nDadurch **vollduplex** (genauer: dual simplex): gleichzeitig senden und empfangen.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g091",
+   "type": "qa",
+   "front": "Warum nutzt PCIe **differenzielle Signale**?",
+   "back": "Das Signal wird auf zwei Leitungen gegenphasig (+ und −) übertragen; ausgewertet wird die **Differenz**. Störungen wirken auf beide Leitungen gleich und heben sich auf → störsicher, hohe Taktraten möglich.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g092",
+   "type": "qa",
+   "front": "Was bedeuten PCIe x1, x4, x8, x16?",
+   "back": "Anzahl der gebündelten **Lanes**. x16 = 16 Lanes = 16-fache Datenrate einer Lane (z. B. für Grafikkarten).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g093",
+   "type": "qa",
+   "front": "PCIe-Datenrate pro Lane und Richtung je Generation?",
+   "back": "PCIe 1.0: 250 MB/s\nPCIe 2.0: 500 MB/s\nPCIe 3.0: ≈ 985 MB/s (≈ 1 GB/s)\nPCIe 4.0: ≈ 1,969 GB/s\nPCIe 5.0: ≈ 3,94 GB/s\n→ jede Generation verdoppelt ungefähr.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g094",
+   "type": "qa",
+   "front": "Berechne die Netto-Datenrate von **PCIe 3.0 x16** in einer Richtung (0,985 GB/s pro Lane).",
+   "back": "$16 \\cdot 0{,}985$ GB/s = **15,76 GB/s**",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g095",
+   "type": "qa",
+   "front": "Berechne die Netto-Datenrate von **PCIe 4.0 x8** in einer Richtung (1,969 GB/s pro Lane).",
+   "back": "$8 \\cdot 1{,}969$ GB/s = **15,752 GB/s**\nFast gleich wie PCIe 3.0 x16 (15,76 GB/s) → halbe Lanes, doppelte Generation. Nicht exakt gleich wegen **gerundeter** Tabellenwerte; „4.0 ist doppelt so schnell“ gilt nur näherungsweise.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g096",
+   "type": "qa",
+   "front": "Grafikkarte **PCIe 4.0 x16** im Slot **PCIe 3.0 x16**: Läuft sie? Mit welcher Geschwindigkeit?",
+   "back": "Ja, PCIe ist **abwärtskompatibel**. Die Verbindung läuft mit dem **kleinsten gemeinsamen Nenner**: PCIe **3.0 x16**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g097",
+   "type": "qa",
+   "front": "PCIe-Pins HSOp, HSOn, HSIp, HSIn – was bedeuten sie?",
+   "back": "HS = High Speed, O = Output (Senden), I = Input (Empfangen), p/n = positive/negative Leitung des Paars.\nHSOp = TX+, HSOn = TX−, HSIp = RX+, HSIn = RX−. Die Zahl in Klammern ist die Lane-Nummer, z. B. (2) = Lane 2.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g098",
+   "type": "qa",
+   "front": "Simplex, Halbduplex, Vollduplex, Dual-Simplex – erkläre mit Beispiel.",
+   "back": "**Simplex**: nur eine Richtung (Radio)\n**Halbduplex**: beide Richtungen, aber abwechselnd (Funkgerät, USB bis 2.0)\n**Vollduplex**: beide Richtungen gleichzeitig (Telefon, Gigabit-Ethernet)\n**Dual-Simplex**: wie vollduplex, aber getrennte Sende- und Empfangswege (PCIe, USB ab 3.0)",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g099",
+   "type": "qa",
+   "front": "Skizziere die **Von-Neumann-Architektur**. Welche Komponenten gibt es?",
+   "back": "**CPU** = Rechenwerk + Steuerwerk\n↕\n**Bussystem**\n↕\n**Speicherwerk** und **Ein-/Ausgabewerk**\n\nAlle Teile sind über das Bussystem (Daten-, Adress-, Steuerbus) verbunden.",
+   "hint": "4 Werke + 1 Bus. CPU oben mit 2 Kästen, unten Speicher und E/A.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g100",
+   "type": "qa",
+   "front": "Was ist das zentrale Merkmal der Von-Neumann-Architektur?",
+   "back": "Programme **und** Daten liegen **gemeinsam** im selben Speicher (keine räumliche Trennung). Feste Hardware; für eine neue Aufgabe wird nur ein anderes Programm geladen → **Universalrechner**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g101",
+   "type": "qa",
+   "front": "Aufgabe des **Rechenwerks** (Von Neumann)?",
+   "back": "Führt arithmetische und logische Operationen aus (Addition, Vergleich, UND/ODER) – heute die **ALU**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g102",
+   "type": "qa",
+   "front": "Aufgabe des **Steuerwerks** (Von Neumann)?",
+   "back": "Koordiniert die Programmausführung: holt Befehle aus dem Speicher, **interpretiert** (decodiert) sie und gibt Steuersignale an Rechenwerk und andere Komponenten.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g103",
+   "type": "qa",
+   "front": "Aufgabe des **Speicherwerks** (Von Neumann)?",
+   "back": "Speichert Programme und Daten gemeinsam (heute: RAM).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g104",
+   "type": "qa",
+   "front": "Aufgabe des **Ein-/Ausgabewerks** (Von Neumann)?",
+   "back": "Eingabe von Programmen/Daten von außen (Tastatur, Maus, Netzwerk) und Ausgabe der Ergebnisse (Bildschirm, Drucker).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g105",
+   "type": "qa",
+   "front": "Was ist der **Von-Neumann-Flaschenhals**?",
+   "back": "Befehle und Daten müssen über **denselben Bus** zwischen CPU und Speicher. Die schnelle CPU muss oft auf den langsamen Speicher warten. Abhilfe u. a. durch **Cache**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g106",
+   "type": "qa",
+   "front": "Wer entwickelte das Von-Neumann-Konzept und wann?",
+   "back": "John von Neumann, in den **1940er-Jahren**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g107",
+   "type": "qa",
+   "front": "Wie werden Daten im Von-Neumann-Rechner dargestellt und warum?",
+   "back": "**Binär** (0 und 1), weil elektronische Schaltungen nur zwei Zustände sicher unterscheiden können.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g108",
+   "type": "qa",
+   "front": "Nenne die 5 Phasen des **Von-Neumann-Zyklus** (Befehlszyklus).",
+   "back": "1. **Fetch** – Befehl holen\n2. **Decode** – Befehl decodieren\n3. **Fetch Operands** – Operanden holen\n4. **Execute** – ausführen\n5. **Write Back** – Ergebnis zurückschreiben",
+   "hint": "F – D – F – E – W",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g109",
+   "type": "qa",
+   "front": "Was passiert in der **Fetch**-Phase?",
+   "back": "Adresse aus dem **Program Counter (PC)** geht auf den Adressbus, der Befehl wird aus dem Speicher ins **Befehlsregister (Instruction Register)** geladen, der PC wird **erhöht** (zeigt auf den nächsten Befehl).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g110",
+   "type": "qa",
+   "front": "Was passiert in der **Decode**-Phase?",
+   "back": "Das Steuerwerk (Decoder) interpretiert den **Opcode** und bestimmt, welche Funktionseinheiten gebraucht werden (ALU, FPU, Speicherzugriff).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g111",
+   "type": "qa",
+   "front": "Was passiert in der **Fetch-Operands**-Phase?",
+   "back": "Die benötigten Operanden (Werte) werden aus Registern oder über die **Load/Store-Einheit** aus dem Speicher geholt.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g112",
+   "type": "qa",
+   "front": "Was passiert in der **Execute**-Phase?",
+   "back": "Der Befehl wird ausgeführt: Ganzzahlen in der **ALU**, Gleitkomma in der **FPU**; bei Sprüngen hilft die Sprungvorhersage.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g113",
+   "type": "qa",
+   "front": "Was passiert in der **Write-Back**-Phase?",
+   "back": "Das Ergebnis wird in ein Register oder an eine Speicheradresse geschrieben. Danach ist der Befehl abgeschlossen, der nächste Zyklus beginnt.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g114",
+   "type": "qa",
+   "front": "Was ist ein **Befehlszyklus**?",
+   "back": "Wiederkehrende Abfolge von Schritten, mit denen die CPU **eine einzelne Instruktion** verarbeitet.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g115",
+   "type": "qa",
+   "front": "Was ist der **Program Counter (PC)**?",
+   "back": "Register, das auf die **nächste** auszuführende Instruktion zeigt (nicht: Zähler der ausgeführten Befehle!).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g116",
+   "type": "qa",
+   "front": "Warum wird der Program Counter erhöht?",
+   "back": "Damit er auf die **folgende Instruktion** zeigt (außer bei Sprüngen).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g117",
+   "type": "qa",
+   "front": "Was ist das **Instruction Register**?",
+   "back": "Register, das die **aktuell geladene** Instruktion speichert.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g118",
+   "type": "qa",
+   "front": "Was ist ein **Opcode**?",
+   "back": "Teil eines Maschinenbefehls, der festlegt, **welche Operation** ausgeführt wird.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g119",
+   "type": "qa",
+   "front": "Was ist ein **Operand**?",
+   "back": "Der Wert/das Datum, auf den eine Operation angewendet wird.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g120",
+   "type": "qa",
+   "front": "Wann ist eine Instruktion **architektonisch abgeschlossen**?",
+   "back": "Wenn das Ergebnis in der Write-Back-Phase ins Ziel geschrieben wurde.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g121",
+   "type": "qa",
+   "front": "Ergebnis berechnet, aber noch nicht im Zielregister – welche Phase fehlt?",
+   "back": "**Write Back**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g122",
+   "type": "qa",
+   "front": "Was ist ein **CPU-Kern**?",
+   "back": "Weitgehend **eigenständige Recheneinheit** im Prozessor, die Befehle unabhängig von anderen Kernen abarbeitet (eigene Decoder, ALUs, FPUs, L1/L2-Cache).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g123",
+   "type": "qa",
+   "front": "Was ist **Latenz**?",
+   "back": "Verzögerung bzw. Zeit, bis angeforderte Daten bereitstehen.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g124",
+   "type": "qa",
+   "front": "Was ist **Microcode**?",
+   "back": "Interne Steuerungsebene der CPU: zerlegt komplexe Maschinenbefehle in einfache interne Operationen. Per Update können Fehler/Sicherheitslücken (z. B. Spectre) behoben werden.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g125",
+   "type": "qa",
+   "front": "Was ist eine **Mikro-Operation (µOp)**?",
+   "back": "Einfache interne Operation, in die ein Maschinenbefehl zerlegt wird.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g126",
+   "type": "qa",
+   "front": "Aufgabe des **Decoders**?",
+   "back": "Interpretiert Maschinenbefehle aus dem Befehlsregister und übersetzt sie in intern verarbeitbare Operationen (µOps) bzw. Steuersignale.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g127",
+   "type": "qa",
+   "front": "Was ist die **ALU**? Nenne eine typische Operation.",
+   "back": "Arithmetic Logic Unit = Rechenwerk für arithmetische und logische Operationen, z. B. **15 AND 7**, Addition, Vergleich (<, >, =).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g128",
+   "type": "qa",
+   "front": "Was ist die **FPU**?",
+   "back": "Floating Point Unit = Recheneinheit für **Gleitkommazahlen**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g129",
+   "type": "qa",
+   "front": "Aufgabe des **Schedulers** in der CPU?",
+   "back": "Ordnet die Reihenfolge der Mikro-Operationen und verteilt sie auf die Recheneinheiten (gute Auslastung).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g130",
+   "type": "qa",
+   "front": "Aufgabe der **Load/Store-Einheit**?",
+   "back": "Führt Speicherzugriffe durch: **Load** = Daten aus dem Speicher laden, **Store** = Daten in den Speicher schreiben.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g131",
+   "type": "qa",
+   "front": "Was ist eine **Pipeline**?",
+   "back": "Überlappende Verarbeitung: verschiedene Phasen **mehrerer** Instruktionen laufen gleichzeitig (Fließband).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g132",
+   "type": "qa",
+   "front": "Was ist **Sprungvorhersage (Branch Prediction)**?",
+   "back": "Die CPU rät bei bedingten Sprüngen (if, Schleifen) anhand bisheriger Muster, welcher Weg genommen wird, und rechnet spekulativ weiter.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g133",
+   "type": "qa",
+   "front": "Was passiert bei einer **falschen** Sprungvorhersage?",
+   "back": "Die bereits begonnenen Befehle des falschen Pfades werden **verworfen**; Zeitverlust.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g134",
+   "type": "qa",
+   "front": "Was ist ein **bedingter Sprung**?",
+   "back": "Befehl, bei dem je nach Bedingung an einer anderen Programmstelle weitergearbeitet wird (z. B. „wenn X = 0, springe zu Y“).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g135",
+   "type": "qa",
+   "front": "Was ist der **CPL**?",
+   "back": "Current Privilege Level = aktuelle **Berechtigungsstufe**, unter der ein Programm läuft. Privilegierte Aktionen nur per Systemaufruf über das Betriebssystem.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g136",
+   "type": "qa",
+   "front": "Warum sind Privilegienstufen sicherheitsrelevant?",
+   "back": "Normale Programme dürfen nicht ohne Berechtigung auf kritische Hardware oder Kernel-Speicher zugreifen.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g137",
+   "type": "qa",
+   "front": "Zweiter Wert muss aus dem Speicher geladen werden – welche Einheit?",
+   "back": "**Load/Store-Einheit**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g138",
+   "type": "qa",
+   "front": "Komplexer Befehl wird in einfache Schritte zerlegt – wer macht das?",
+   "back": "**Microcode** (bzw. der Decoder mit Microcode).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g139",
+   "type": "qa",
+   "front": "Decoder vs. ALU – Unterschied?",
+   "back": "Decoder **interpretiert** Befehle; ALU **führt** arithmetische/logische Operationen **aus**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g140",
+   "type": "qa",
+   "front": "Warum ist „L1-Cache ist nur ein kleiner RAM“ ungenau?",
+   "back": "Cache und RAM haben unterschiedliche Aufgaben und Positionen in der Speicherhierarchie; L1 sitzt direkt am Kern und ist viel schneller.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g141",
+   "type": "qa",
+   "front": "Was ist der **Cache** und warum gibt es ihn?",
+   "back": "Sehr schneller Zwischenspeicher zwischen CPU und RAM. Hält Daten/Befehle bereit, die die CPU wahrscheinlich als Nächstes braucht → CPU muss seltener auf den langsamen RAM warten.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g142",
+   "type": "qa",
+   "front": "Ordne die Cache-Stufen nach Geschwindigkeit und Größe.",
+   "back": "**L1** – direkt am Kern, am schnellsten, am kleinsten (ca. 16–64 KB pro Kern), getrennt in Daten- und Befehlscache (L1d/L1i)\n**L2** – größer, etwas langsamer, meist pro Kern\n**L3** – am größten, am langsamsten, von **allen Kernen gemeinsam** genutzt",
+   "hint": "Je näher am Kern, desto schneller und kleiner.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g143",
+   "type": "qa",
+   "front": "Warum ist ein größerer Cache nicht immer besser?",
+   "back": "Mehr Cache = mehr Treffer, braucht aber mehr **Chipfläche und Energie** und ist langsamer. Deshalb mehrere Stufen.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g144",
+   "type": "qa",
+   "front": "Warum lädt die CPU einen ganzen **Block** in den Cache, nicht nur ein Datenwort?",
+   "back": "Programme greifen meist auf **aufeinanderfolgende** Befehle/Daten zu. Die nächsten Daten liegen dann wahrscheinlich schon im Cache.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g145",
+   "type": "qa",
+   "front": "Zerlege die Bezeichnung **AMD Ryzen 7 7800X3D**.",
+   "back": "AMD = Hersteller, Ryzen = Produktfamilie, 7 = Leistungsklasse, **7**800 = Generation (erste Ziffer), 800 = Modellnummer, **X3D** = extra großer L3-Cache (Gaming).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g146",
+   "type": "qa",
+   "front": "Intel-Suffixe K und F – was bedeuten sie?",
+   "back": "**K** = übertaktbar (freier Multiplikator)\n**F** = **ohne** integrierte Grafik",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g147",
+   "type": "qa",
+   "front": "AMD-Suffixe X, X3D, G – was bedeuten sie?",
+   "back": "**X** = höher getaktet\n**X3D** = extra Cache (3D V-Cache)\n**G** = starke integrierte Grafik",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g148",
+   "type": "qa",
+   "front": "Kern vs. Thread vs. SMT/Hyperthreading?",
+   "back": "**Kern**: eigenständige Recheneinheit.\n**Thread**: Befehlsstrang, den ein Kern abarbeitet.\n**SMT / Hyperthreading**: ein physischer Kern bearbeitet **zwei Threads** gleichzeitig (erscheint dem OS als 2 logische Kerne). Intel: Hyper-Threading, AMD: SMT.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g149",
+   "type": "qa",
+   "front": "P-Kerne vs. E-Kerne?",
+   "back": "**P-Kerne** (Performance): groß, hoher Takt, viel Leistung, oft Hyperthreading → Hauptaufgaben (Spiele, Programme).\n**E-Kerne** (Efficiency): klein, niedriger Takt, **stromsparend** → Hintergrundaufgaben.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g150",
+   "type": "qa",
+   "front": "Was ist Takt, was **Turbo**-Takt?",
+   "back": "Takt = Arbeitstakte pro Sekunde (GHz). Turbo = maximaler Takt, **kurzzeitig**, wenn Kühlung und Leistungsaufnahme es zulassen.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g151",
+   "type": "qa",
+   "front": "Cinebench **1T** vs. **MT**?",
+   "back": "1T: Leistung **eines Kerns** (Single-Thread).\nMT: alle Kerne/Threads zusammen (Multi-Thread), wichtig für Videoschnitt, 3D-Rendering, Kompilieren.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g152",
+   "type": "qa",
+   "front": "Wie berechnet man **Effizienz** und **Preis/Leistung** einer CPU?",
+   "back": "$$\\text{Effizienz} = \\frac{\\text{Cinebench-MT-Punkte}}{\\text{Leistungsaufnahme (W)}}$$\n$$\\text{Preis/Leistung} = \\frac{\\text{Cinebench-MT-Punkte}}{\\text{Preis in Euro}}$$",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g153",
+   "type": "qa",
+   "front": "Welche Eigenschaften hat der Arbeitsspeicher (RAM)?",
+   "back": "Random Access Memory: schneller Speicher für laufende Programme und Daten, **flüchtig** (Inhalt weg ohne Strom). PCs nutzen **DRAM** (muss regelmäßig aufgefrischt werden, Refresh); Cache ist **SRAM** (schneller, teurer).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g154",
+   "type": "qa",
+   "front": "RAM-Bauformen: DIMM vs. SO-DIMM?",
+   "back": "**DIMM**: lange Module für Desktop-PCs.\n**SO-DIMM**: kurze Module für Notebooks/Mini-PCs.\nDie **Kerbe** sitzt je Generation an anderer Stelle → DDR4 passt nicht in DDR5-Slot.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g155",
+   "type": "qa",
+   "front": "Was bedeutet **SDRAM** und was **DDR**-SDRAM?",
+   "back": "**SDRAM**: synchron zum Systemtakt, überträgt **1 Bit pro Takt** und Leitung (nur steigende Flanke).\n**DDR** (Double Data Rate): überträgt bei **steigender und fallender** Taktflanke → doppelte Datenrate.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g156",
+   "type": "qa",
+   "front": "Formel für die Übertragungsrate (Bandbreite) von RAM?",
+   "back": "$$\\text{Rate} = \\text{Takt} \\cdot \\frac{\\text{Busbreite (64 Bit)}}{8} \\cdot \\text{Übertragungen pro Takt}$$\nSDR: 1 pro Takt, DDR: 2 pro Takt.",
+   "hint": "64 Bit Busbreite = 8 Byte",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g157",
+   "type": "qa",
+   "front": "Berechne die Übertragungsrate von **PC133 SDRAM** (133 MHz, 64 Bit).",
+   "back": "$133\\ \\text{MHz} \\cdot \\frac{64\\ \\text{Bit}}{8} = 133 \\cdot 8$ MB/s ≈ **1.066 MB/s** (1,066 GB/s)",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g158",
+   "type": "qa",
+   "front": "Berechne die Übertragungsrate von **PC66 SDRAM** (66 MHz, 64 Bit).",
+   "back": "$66 \\cdot 1 \\cdot 64 / 8 = 528$ MB/s",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g159",
+   "type": "qa",
+   "front": "DDR-RAM mit **266 MHz** Datenfrequenz und 64-Bit-Bus: maximale Bandbreite?",
+   "back": "$266 \\cdot 10^6 \\cdot 8$ Byte ≈ **2,1 GB/s**",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g160",
+   "type": "qa",
+   "front": "Was bedeutet **DDR4-3200** und welche Bandbreite hat ein Modul?",
+   "back": "3200 MT/s (Millionen Übertragungen pro Sekunde, realer Takt 1600 MHz).\n$3200 \\cdot 8$ Byte = **25.600 MB/s** → Bezeichnung **PC4-25600**.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g161",
+   "type": "qa",
+   "front": "Was ist **CAS Latency (CL)**?",
+   "back": "Anzahl **Takte** zwischen Lesebefehl (Spaltenadresse) und Ausgabe der Daten. **Kleiner = schneller** (bei gleichem Takt).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g162",
+   "type": "qa",
+   "front": "RAM-Timings tRCD und tRP – was bedeuten sie?",
+   "back": "**tRCD** (RAS-to-CAS-Delay): Takte zwischen Zeilenauswahl und Spaltenauswahl.\n**tRP** (RAS Precharge Time): Takte, um eine Zeile zu schließen, bevor die nächste geöffnet wird.\nAngabe z. B. CL-tRCD-tRP = 16-18-18.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g163",
+   "type": "qa",
+   "front": "Was ist **Dual Channel**?",
+   "back": "Zwei RAM-Module in passenden Slots werden parallel angesprochen → **doppelte Busbreite** (2 × 64 Bit), höhere Bandbreite. Module paarweise gleich bestücken.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g164",
+   "type": "qa",
+   "front": "Was sind **XMP/EXPO**-Profile?",
+   "back": "Im RAM gespeicherte Profile mit höherem Takt und Timings; im BIOS/UEFI aktivieren, sonst läuft RAM nur mit Standardtakt. (XMP = Intel, EXPO = AMD)",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g165",
+   "type": "qa",
+   "front": "Nenne die RAM-Generationen mit typischer Spannung.",
+   "back": "SDRAM 3,3 V → DDR 2,5 V → DDR2 1,8 V → DDR3 1,5 V → DDR4 1,2 V → DDR5 1,1 V\nJede Generation: mehr Takt, weniger Spannung, **nicht** untereinander kompatibel.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g166",
+   "type": "qa",
+   "front": "Was ist **ECC**-RAM?",
+   "back": "Error Correcting Code: erkennt und korrigiert Bitfehler. Für Server/Workstations. (DDR5 hat zusätzlich On-Die-ECC im Chip.)",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g167",
+   "type": "qa",
+   "front": "Aufgaben von BIOS/UEFI beim Start (Reihenfolge)?",
+   "back": "1. Hardware initialisieren\n2. **POST** (Power-On Self Test: RAM, Grafik, CPU, Tastatur)\n3. Einstellungen laden (BIOS: CMOS, UEFI: NVRAM)\n4. Boot-Gerät suchen\n5. Bootloader starten\n6. Übergabe an das Betriebssystem",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g168",
+   "type": "qa",
+   "front": "Was ist der **POST**?",
+   "back": "Power-On Self Test: Selbsttest der Hardware nach dem Einschalten (RAM, Grafikkarte, CPU, Tastatur). Fehler werden per Piepton oder LED gemeldet.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g169",
+   "type": "qa",
+   "front": "Welche Einstellungen kann man im BIOS/UEFI vornehmen?",
+   "back": "Datum/Uhrzeit, **Bootreihenfolge**, Bootmodus (UEFI/Legacy-CSM), Fast Boot, **Secure Boot**, Passwörter, **TPM**, Hyper-Threading, Energiesparen, Übertakten, **XMP/EXPO**, SATA-Modus (AHCI/RAID), Onboard-Geräte an/aus, Lüftersteuerung, Firmware-Update.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g170",
+   "type": "qa",
+   "front": "Wie kommt man ins BIOS/UEFI?",
+   "back": "Beim Start eine Taste drücken, meist **Entf/Del, F2, F10 oder F12** (steht beim Booten auf dem Bildschirm).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g171",
+   "type": "qa",
+   "front": "BIOS vs. UEFI – **Entstehung**?",
+   "back": "BIOS: 1981 (IBM-PC)\nUEFI: ab ca. 2005, Standard seit ca. 2012",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g172",
+   "type": "qa",
+   "front": "BIOS vs. UEFI – **Prozessormodus**?",
+   "back": "BIOS: 16-Bit-Real-Mode\nUEFI: 32/64-Bit",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g173",
+   "type": "qa",
+   "front": "BIOS vs. UEFI – **Partitionsschema**?",
+   "back": "BIOS: MBR\nUEFI: GPT",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g174",
+   "type": "qa",
+   "front": "BIOS vs. UEFI – **Max. Größe Bootlaufwerk**?",
+   "back": "BIOS: 2 TB\nUEFI: ca. 9,4 ZB (praktisch unbegrenzt)",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g175",
+   "type": "qa",
+   "front": "BIOS vs. UEFI – **Max. Partitionen**?",
+   "back": "BIOS: 4 primäre\nUEFI: 128 (Windows)",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g176",
+   "type": "qa",
+   "front": "BIOS vs. UEFI – **Bedienoberfläche**?",
+   "back": "BIOS: Text, nur Tastatur\nUEFI: grafisch, Maus",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g177",
+   "type": "qa",
+   "front": "BIOS vs. UEFI – **Startzeit**?",
+   "back": "BIOS: langsamer\nUEFI: schneller (Fast Boot)",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g178",
+   "type": "qa",
+   "front": "BIOS vs. UEFI – **Sicherheit**?",
+   "back": "BIOS: kein Schutz der Bootkette\nUEFI: Secure Boot + TPM",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g179",
+   "type": "qa",
+   "front": "BIOS vs. UEFI – **Netzwerk**?",
+   "back": "BIOS: nur PXE über Option-ROM\nUEFI: Netzwerk-Boot eingebaut, Updates aus Firmware",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g180",
+   "type": "qa",
+   "front": "BIOS vs. UEFI – **Windows 11**?",
+   "back": "BIOS: nicht unterstützt\nUEFI: Pflicht (mit Secure Boot und TPM 2.0)",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g181",
+   "type": "qa",
+   "front": "Vor- und Nachteile von **BIOS**?",
+   "back": "**+** einfach, jahrzehntelang erprobt, läuft mit alten Systemen (DOS, 32-Bit)\n**−** max. 2 TB und 4 primäre Partitionen (MBR), langsamer Start, nur Text, kein Secure Boot, nicht für Windows 11",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g182",
+   "type": "qa",
+   "front": "Vor- und Nachteile von **UEFI**?",
+   "back": "**+** große Laufwerke (GPT), schneller Start, grafische Oberfläche mit Maus, Secure Boot + TPM, Netzwerkfunktionen, CSM für alte Systeme\n**−** komplexer → größere Angriffsfläche, Secure Boot kann alte Hardware/manche Linux blockieren, Umstieg MBR → GPT nötig, Oberfläche je Hersteller verschieden",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g183",
+   "type": "qa",
+   "front": "Was ist **CSM**?",
+   "back": "Compatibility Support Module: UEFI **emuliert ein BIOS**, damit alte Betriebssysteme/MBR-Laufwerke starten können (Legacy-Modus).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g184",
+   "type": "qa",
+   "front": "Was ist **Secure Boot**?",
+   "back": "UEFI-Funktion: beim Start wird nur **digital signierte**, unveränderte Software geladen. Schützt vor Rootkits/Bootkits, die vor dem OS starten. Nachteil: kann unsignierte Treiber, alte Grafikkarten oder manche Linux-Distributionen blockieren.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g185",
+   "type": "qa",
+   "front": "Was ist **TPM**?",
+   "back": "Trusted Platform Module: Sicherheitschip auf dem Mainboard oder als Firmware-TPM in der CPU (Intel PTT, AMD fTPM). Erzeugt und speichert **kryptografische Schlüssel** geschützt, z. B. für **BitLocker**; gibt sie nur frei, wenn die Startkette unverändert ist.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g186",
+   "type": "qa",
+   "front": "Secure Boot und TPM – wie arbeiten sie zusammen?",
+   "back": "Secure Boot verhindert, dass unsignierter Code startet. TPM **protokolliert**, was gestartet wurde, und gibt z. B. den BitLocker-Schlüssel nur frei, wenn die Startkette unverändert ist.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g187",
+   "type": "qa",
+   "front": "Was bedeuten **Beep-Codes** (Pieptöne) beim Start? Nenne Beispiele.",
+   "back": "Fehlermeldungen des POST, wenn **kein Bild** angezeigt werden kann. Bedeutung je nach Hersteller, z. B. 1× lang 1× kurz = Fehler auf dem Mainboard, 1× lang 2× kurz = Fehler der Grafikkarte. Alternative: Diagnose-LEDs auf dem Mainboard.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g188",
+   "type": "qa",
+   "front": "MBR vs. GPT?",
+   "back": "**MBR** (Master Boot Record): altes Partitionsschema (BIOS), im ersten Sektor, max. 4 primäre Partitionen, max. 2 TB.\n**GPT** (GUID Partition Table): modern (UEFI), 128 Partitionen unter Windows, praktisch unbegrenzte Größe, **Sicherungskopie** der Partitionstabelle am Ende → robuster.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g189",
+   "type": "qa",
+   "front": "Was ist ein **Partitionsschema**?",
+   "back": "Legt fest, wie ein Datenträger in Bereiche (Partitionen) aufgeteilt ist und wo diese Aufteilung gespeichert ist – das „Inhaltsverzeichnis“ der Festplatte.",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g190",
+   "type": "qa",
+   "front": "Wo speichert BIOS bzw. UEFI seine Einstellungen?",
+   "back": "BIOS: im **CMOS** (batteriegepuffert durch die Knopfzelle).\nUEFI: im **NVRAM** (nichtflüchtiger Speicher).",
+   "exams": [
+    "git"
+   ]
+  },
+  {
+   "id": "g191",
+   "type": "qa",
+   "front": "Was braucht ein **geschlossener Stromkreis**?",
+   "back": "Spannungsquelle, Leitungen und mindestens einen Verbraucher; der Strompfad muss geschlossen sein.",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g192",
+   "type": "qa",
+   "front": "Technische vs. physikalische Stromrichtung?",
+   "back": "**Technisch**: außerhalb der Quelle von **+ nach −**.\n**Physikalisch**: Elektronen fließen von − nach + (entgegengesetzt).",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g193",
+   "type": "qa",
+   "front": "Was ist elektrischer **Strom**?",
+   "back": "Gerichtete Bewegung elektrischer Ladungsträger (in Metallen Elektronen, in Elektrolyten auch Ionen).",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g194",
+   "type": "qa",
+   "front": "Formel für die Stromstärke aus Ladung und Zeit?",
+   "back": "$$I = \\frac{Q}{t}$$\n$1\\ \\text{A} = \\frac{1\\ \\text{C}}{1\\ \\text{s}}$",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g195",
+   "type": "qa",
+   "front": "Was ist **Spannung**? Formel?",
+   "back": "Potentialdifferenz zwischen zwei Punkten = Energie pro Ladung.\n$$U = \\frac{W}{Q}$$\n$1\\ \\text{V} = \\frac{1\\ \\text{J}}{1\\ \\text{C}}$",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g196",
+   "type": "qa",
+   "front": "480 C fließen in 2 min. Stromstärke?",
+   "back": "$I = \\frac{480\\ \\text{C}}{120\\ \\text{s}} = $ **4 A**",
+   "hint": "Minuten in Sekunden umrechnen!",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g197",
+   "type": "qa",
+   "front": "250 mA fließen 40 s lang. Welche Ladung?",
+   "back": "$Q = I \\cdot t = 0{,}25\\ \\text{A} \\cdot 40\\ \\text{s} = $ **10 C**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g198",
+   "type": "qa",
+   "front": "3 C transportieren 18 J. Welche Spannung?",
+   "back": "$U = \\frac{W}{Q} = \\frac{18\\ \\text{J}}{3\\ \\text{C}} = $ **6 V**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g199",
+   "type": "qa",
+   "front": "U = 24 V, Q = 50 C. Welche Energie?",
+   "back": "$W = U \\cdot Q = 24 \\cdot 50 = $ **1200 J = 1,2 kJ**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g200",
+   "type": "qa",
+   "front": "U = 75 V, W = 15,75 kJ, t = 30 s. Ladung und Strom?",
+   "back": "$Q = \\frac{W}{U} = \\frac{15750}{75} = 210$ C\n$I = \\frac{Q}{t} = \\frac{210}{30} = $ **7 A**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g201",
+   "type": "qa",
+   "front": "Größen und Einheiten: Q, I, U, R, G, t, W?",
+   "back": "Q Ladung [C Coulomb]\nI Stromstärke [A Ampere]\nU Spannung [V Volt]\nR Widerstand [Ω Ohm]\nG Leitwert [S Siemens]\nt Zeit [s]\nW Energie/Arbeit [J Joule]",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g202",
+   "type": "qa",
+   "front": "Vorsätze: G, M, k, m, µ, n?",
+   "back": "Giga G = $10^9$\nMega M = $10^6$\nKilo k = $10^3$\nMilli m = $10^{-3}$\nMikro µ = $10^{-6}$\nNano n = $10^{-9}$\nAchtung: **M** (Mega) ≠ **m** (Milli)!",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g203",
+   "type": "qa",
+   "front": "Rechne um: 0,035 A in mA",
+   "back": "**35 mA**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g204",
+   "type": "qa",
+   "front": "Rechne um: 4,7 kΩ in Ω",
+   "back": "**4700 Ω**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g205",
+   "type": "qa",
+   "front": "Rechne um: 820 µA in mA und A",
+   "back": "**0,82 mA** = **0,00082 A**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g206",
+   "type": "qa",
+   "front": "Rechne um: 2,2 MΩ in kΩ",
+   "back": "**2200 kΩ**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g207",
+   "type": "qa",
+   "front": "Rechne um: 0,0545 A in mA",
+   "back": "**54,5 mA**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g208",
+   "type": "qa",
+   "front": "Was sagt das **Ohmsche Gesetz**?",
+   "back": "$$U = R \\cdot I \\qquad I = \\frac{U}{R} \\qquad R = \\frac{U}{I}$$\nBei einem ohmschen Widerstand sind U und I **proportional**, R ist konstant (bei gleicher Temperatur).",
+   "hint": "Dreieck: U oben, R und I unten.",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g209",
+   "type": "qa",
+   "front": "Woran erkennst du einen **ohmschen** Widerstand?",
+   "back": "U-I-Kennlinie ist eine **Gerade** durch den Ursprung, R = U/I bleibt konstant. Eine **Diode** ist nicht ohmsch (gekrümmte Kennlinie).",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g210",
+   "type": "qa",
+   "front": "Ein Bauteil: 2 V bei 10 mA, 4 V bei 30 mA. Ohmsch?",
+   "back": "$R_1 = \\frac{2}{0{,}01} = 200\\ \\Omega$, $R_2 = \\frac{4}{0{,}03} \\approx 133{,}3\\ \\Omega$\nR ist nicht konstant → **nicht ohmsch**.",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g211",
+   "type": "qa",
+   "front": "R = 3,3 kΩ, I = 6 mA. Spannung?",
+   "back": "$U = 3300\\ \\Omega \\cdot 0{,}006\\ \\text{A} = $ **19,8 V**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g212",
+   "type": "qa",
+   "front": "U = 12 V, R = 680 Ω. Strom?",
+   "back": "$I = \\frac{12}{680} \\approx 0{,}01765$ A ≈ **17,6 mA**",
+   "hint": "Erst am Ende runden!",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g213",
+   "type": "qa",
+   "front": "R = 1,2 kΩ, U = 24 V. Strom?",
+   "back": "$I = \\frac{24}{1200} = 0{,}02$ A = **20 mA**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g214",
+   "type": "qa",
+   "front": "U = 5 V, I = 10 mA. Widerstand?",
+   "back": "$R = \\frac{5}{0{,}01} = $ **500 Ω**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g215",
+   "type": "qa",
+   "front": "R = 330 Ω, I = 15 mA. Spannung?",
+   "back": "$U = 330 \\cdot 0{,}015 = $ **4,95 V**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g216",
+   "type": "qa",
+   "front": "R = 220 Ω an 12 V. Strom?",
+   "back": "$I = \\frac{12}{220} \\approx$ **54,5 mA**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g217",
+   "type": "qa",
+   "front": "10 V an 100 Ω und an 1 kΩ – Ströme?",
+   "back": "100 Ω: **0,1 A**; 1 kΩ: **0,01 A** → 10× größerer Widerstand = 10× kleinerer Strom.",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g218",
+   "type": "qa",
+   "front": "Regeln der **Reihenschaltung**?",
+   "back": "$$I_{ges} = I_1 = I_2 = I_3$$\n$$R_{ges} = R_1 + R_2 + R_3$$\n$$U_q = U_1 + U_2 + U_3$$\nMerksatz: **Strom gleich, Spannung teilt sich auf.**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g219",
+   "type": "qa",
+   "front": "Reihe: 220 Ω + 330 Ω + 1 kΩ an 12 V. Berechne R_ges, I und die Teilspannungen.",
+   "back": "$R_{ges} = 1550\\ \\Omega$\n$I = \\frac{12}{1550} \\approx 7{,}74$ mA\n$U_1 \\approx 1{,}70$ V, $U_2 \\approx 2{,}55$ V, $U_3 \\approx 7{,}74$ V (Summe 12 V)",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g220",
+   "type": "qa",
+   "front": "Reihe: 47 Ω + 68 Ω + 33 Ω an 12 V. R_ges und I?",
+   "back": "$R_{ges} = 148\\ \\Omega$, $I = \\frac{12}{148} \\approx$ **81,1 mA**\n$U_1 \\approx 3{,}81$ V, $U_2 \\approx 5{,}51$ V, $U_3 \\approx 2{,}68$ V",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g221",
+   "type": "qa",
+   "front": "Reihe: R_ges = 1,71 kΩ, R1 = 820 Ω, R3 = 330 Ω. Wie groß ist R2?",
+   "back": "$R_2 = 1710 - 820 - 330 = $ **560 Ω**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g222",
+   "type": "qa",
+   "front": "Was passiert in einer Reihenschaltung, wenn ein Widerstand unterbrochen wird?",
+   "back": "Es fließt **gar kein Strom** mehr, weil es nur einen Strompfad gibt.",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g223",
+   "type": "qa",
+   "front": "3 Zellen à 1,5 V in Reihe: a) alle gleich gepolt, b) eine umgepolt?",
+   "back": "a) **4,5 V**\nb) **1,5 V** (1,5 + 1,5 − 1,5)",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g224",
+   "type": "qa",
+   "front": "Was ist ein **Potential** und wie hängt es mit Spannung zusammen?",
+   "back": "Potential φ = Spannung eines Punktes gegenüber einem Bezugspunkt (meist Masse, 0 V).\n$$U_{AB} = \\varphi_A - \\varphi_B$$",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g225",
+   "type": "qa",
+   "front": "Regeln der **Parallelschaltung**?",
+   "back": "$$U_q = U_1 = U_2 = U_3$$\n$$I_{ges} = I_1 + I_2 + I_3$$\n$$\\frac{1}{R_{ges}} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\frac{1}{R_3}$$\nMerksatz: **Spannung gleich, Strom teilt sich auf.** R_ges ist kleiner als der kleinste Einzelwiderstand.",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g226",
+   "type": "qa",
+   "front": "Formel für zwei parallele Widerstände?",
+   "back": "$$R_{ges} = \\frac{R_1 \\cdot R_2}{R_1 + R_2}$$\nZwei gleiche: $R_{ges} = \\frac{R}{2}$",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g227",
+   "type": "qa",
+   "front": "Was ist der **Leitwert**?",
+   "back": "$$G = \\frac{1}{R}$$ in Siemens (S). Parallel: $G_{ges} = G_1 + G_2 + G_3$",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g228",
+   "type": "qa",
+   "front": "2 × 1 kΩ parallel?",
+   "back": "**500 Ω**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g229",
+   "type": "qa",
+   "front": "470 Ω parallel zu 1 kΩ?",
+   "back": "$\\frac{470 \\cdot 1000}{1470} \\approx$ **319,7 Ω**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g230",
+   "type": "qa",
+   "front": "330 Ω und 680 Ω parallel an 5 V. Teilströme und Gesamtstrom?",
+   "back": "$I_1 = \\frac{5}{330} \\approx 15{,}15$ mA\n$I_2 = \\frac{5}{680} \\approx 7{,}35$ mA\n$I_{ges} \\approx$ **22,5 mA**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g231",
+   "type": "qa",
+   "front": "Parallel 470 Ω und 1 kΩ – durch welchen fließt mehr Strom?",
+   "back": "Durch **470 Ω**: gleiche Spannung, kleinerer Widerstand → $I = U/R$ größer.",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g232",
+   "type": "qa",
+   "front": "2,2 kΩ, 6,8 kΩ und 8,6 kΩ parallel an 24 V. R_ges und I_ges?",
+   "back": "$R_{ges} \\approx 1{,}393$ kΩ\n$I_1 \\approx 10{,}91$ mA, $I_2 \\approx 3{,}53$ mA, $I_3 \\approx 2{,}79$ mA\n$I_{ges} \\approx$ **17,23 mA**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g233",
+   "type": "qa",
+   "front": "**Knotenregel** (1. Kirchhoffsche Regel)?",
+   "back": "An einem Knoten ist die Summe der zufließenden Ströme gleich der Summe der abfließenden Ströme.\n$$\\sum I_{zu} = \\sum I_{ab} \\quad\\text{bzw.}\\quad \\sum I_k = 0$$\nMerksatz: Knotenregel = **Strombilanz**.",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g234",
+   "type": "qa",
+   "front": "**Maschenregel** (2. Kirchhoffsche Regel)?",
+   "back": "In einer geschlossenen Masche ist die Summe aller Spannungen null (Vorzeichen nach Umlaufrichtung).\n$$\\sum U_k = 0 \\quad\\text{z. B.}\\quad U_q - U_1 - U_2 = 0$$\nMerksatz: Maschenregel = **Spannungsbilanz**.",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g235",
+   "type": "qa",
+   "front": "In einen Knoten fließen 5,2 A, heraus fließen 1,7 A und 2,1 A. Dritter abfließender Strom?",
+   "back": "$5{,}2 - 1{,}7 - 2{,}1 = $ **1,4 A**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g236",
+   "type": "qa",
+   "front": "Masche mit 12 V, zwei Spannungsabfälle 3,5 V und 5,0 V. Dritter Spannungsabfall?",
+   "back": "$12 - 3{,}5 - 5{,}0 = $ **3,5 V**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g237",
+   "type": "qa",
+   "front": "Knotenregel für 2 zufließende und 3 abfließende Ströme?",
+   "back": "$$I_1 + I_2 = I_3 + I_4 + I_5$$",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g238",
+   "type": "qa",
+   "front": "Welche Kirchhoffsche Regel erklärt a) die Stromaufteilung in Parallelzweigen, b) die Summe der Teilspannungen in Reihe?",
+   "back": "a) **Knotenregel**\nb) **Maschenregel**",
+   "exams": [
+    "et"
+   ]
+  },
+  {
+   "id": "g239",
+   "type": "qa",
+   "front": "Ein Strom von 5 A teilt sich in 2 A und …?",
+   "back": "**3 A** (Knotenregel)",
+   "exams": [
+    "et"
+   ]
+  }
+ ]
+}
