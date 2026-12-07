@@ -2,7 +2,7 @@
 // Bump VERSION whenever an app file changes (index.html, app.js, app.css, icons, vendor),
 // so phones fetch the new files. Card data in data/*.json does NOT need a bump:
 // it is always fetched from the network first and only falls back to the cache offline.
-const VERSION = "lernapp-v5";
+const VERSION = "lernapp-v6";
 const FILES = [
   "./",
   "./index.html",

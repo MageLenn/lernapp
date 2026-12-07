@@ -254,3 +254,10 @@ body.in-session .toast { bottom: calc(110px + env(safe-area-inset-bottom, 0px));
 .subj.marked { --c: var(--gold); }
 .btn.starred { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
 .seg button .ico { width: 14px; height: 14px; vertical-align: -2px; }
+
+/* eigene Notizen */
+.note-box { border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); border-radius: 10px; padding: 10px 12px; font-size: 15px; }
+.note-box h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent-hi); }
+.note-box h4 .ico { width: 14px; height: 14px; }
+.chip.note { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent-hi); }
+.star-btn.noted { color: var(--accent-hi); border-color: color-mix(in srgb, var(--accent) 50%, transparent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
