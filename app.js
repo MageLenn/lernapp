@@ -489,6 +489,7 @@
       ${!isStandalone() ? `<section class="card"><h2 class="section-title">Als App installieren</h2><div class="small">${ios
         ? "In Safari unten auf <b>Teilen</b> tippen, dann <b>Zum Home-Bildschirm</b>. Danach die Lernapp nur noch über das Icon öffnen."
         : "Am PC in Chrome oder Edge rechts in der Adressleiste auf das Installieren-Symbol klicken. Auf Android im Menü <b>App installieren</b> wählen."}</div>
+        ${installEvt ? `<button class="btn primary block" data-act="install" style="margin-top:10px">${ico("download")} Jetzt als App installieren</button>` : ""}
         <div class="muted small">Browser und installierte App speichern getrennt. Eigene Karten vorher über Backup mitnehmen.</div></section>` : ""}`;
   }
   function download(name, obj) {
@@ -608,6 +609,7 @@
     // more
     reload: async () => { toast("Lade Karten …"); await loadRepo(); render(); toast(R.ok ? `${R.cards.length} Karten von Claude geladen` : "Keine Verbindung"); },
     exportOwn: () => { if (!S.cards.length && !S.exams.length && !S.subjects.length) { toast("Du hast noch keine eigenen Karten"); return; } exportOwn(); },
+    install: async () => { if (!installEvt) return; installEvt.prompt(); try { await installEvt.userChoice; } catch {} installEvt = null; render(); },
     backup: () => download(`lernapp-backup-${todayKey()}.json`, { app: "lernapp", v: 1, saved: new Date().toISOString(), state: S }),
     resetAll: (el) => { if (!armed(el, "Nochmal tippen: Lernstand aller Karten löschen")) return; S.progress = {}; S.days = {}; save(true); render(); toast("Lernstand zurückgesetzt"); }
   };
@@ -643,6 +645,10 @@
   document.addEventListener("change", (e) => { const el = e.target.closest("[data-ch]"); if (el && C[el.dataset.ch]) C[el.dataset.ch](el); });
   document.addEventListener("input", (e) => { const el = e.target.closest("[data-in]"); if (el && IN[el.dataset.in]) IN[el.dataset.in](el); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#sheet").hidden) closeSheet(); });
+
+  let installEvt = null;
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; render(); });
+  window.addEventListener("appinstalled", () => { installEvt = null; toast("Lernapp installiert"); render(); });
 
   // ---------- boot ----------
   async function boot() {
