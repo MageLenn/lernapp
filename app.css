@@ -241,3 +241,16 @@ textarea { padding: 10px 12px; min-height: 80px; resize: vertical; line-height: 
 body.in-session .toast { bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* markierte Karten */
+.star-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); cursor: pointer; padding: 0; }
+.star-btn .ico { width: 18px; height: 18px; }
+.star-btn.on { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 50%, transparent); background: color-mix(in srgb, var(--gold) 16%, transparent); }
+.star-btn.on .ico, .chip.star .ico, .star-ico .ico, .btn.starred .ico { fill: currentColor; }
+.star-btn.push { margin-left: auto; }
+.flash .meta { align-items: center; }
+.chip.star { background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--gold); }
+.star-ico { color: var(--gold); display: inline-grid; }
+.subj.marked { --c: var(--gold); }
+.btn.starred { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
+.seg button .ico { width: 14px; height: 14px; vertical-align: -2px; }

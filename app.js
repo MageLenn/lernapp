@@ -43,6 +43,7 @@
     download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
     upload: '<path d="M12 16V5M7 10l5-5 5 5M5 20h14"/>',
     cards: '<rect x="6" y="3" width="13" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/>',
+    star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/>',
     fire: '<path d="M12 3s5 4.5 5 9.5A5 5 0 0 1 7 12.5C7 10 9 9 9 9s0 3 2 3c0-4 1-9 1-9z"/>'
   };
   const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || ""}</svg>`;
@@ -86,7 +87,7 @@
     get(k) { return this.req("readonly", (o) => o.get(k)); },
     put(k, v) { return this.req("readwrite", (o) => o.put(v, k)); }
   };
-  const fresh = () => ({ v: 1, subjects: [], exams: [], cards: [], progress: {}, hidden: [], days: {}, settings: { repeat: true } });
+  const fresh = () => ({ v: 1, subjects: [], exams: [], cards: [], progress: {}, hidden: [], marked: [], days: {}, settings: { repeat: true } });
   let S = fresh();
   let R = { subjects: [], exams: [], cards: [], errors: [], loaded: 0, ok: false };
   let saveT = null;
@@ -137,6 +138,9 @@
   const examBy = (k) => exams().find((e) => e.key === k);
   const cardBy = (k) => cards().find((c) => c.key === k);
   const visible = (c) => !S.hidden.includes(c.key);
+  const isMarked = (c) => (S.marked || []).includes(c.key);
+  const markedCards = () => cards().filter(isMarked);
+  const starBtn = (c, cls = "") => `<button class="star-btn ${isMarked(c) ? "on" : ""} ${cls}" data-act="toggleMark" data-k="${esc(c.key)}" aria-pressed="${isMarked(c)}" aria-label="${isMarked(c) ? "Markierung entfernen" : "Karte markieren"}" title="Markieren (M)">${ico("star")}</button>`;
   const status = (c) => { const p = S.progress[c.key]; return !p ? "new" : p.ok ? "ok" : "bad"; };
   const examsOf = (sk) => exams().filter((e) => e.subject === sk).sort((a, b) => (a.date || "9").localeCompare(b.date || "9"));
   const cardsIn = (sk, ek) => cards().filter((c) => (!sk || c.subject === sk) && (!ek || c.exams.includes(ek)));
@@ -205,6 +209,7 @@
 
   // ---------- FÄCHER ----------
   function vSubjects() {
+    if (ui.subj === "@marked") return vMarked();
     if (ui.subj && subjBy(ui.subj)) return vSubject(subjBy(ui.subj));
     ui.subj = "";
     setTop("Fächer", `<button class="icon-btn accent" data-act="newSubject" aria-label="Fach anlegen">${ico("plus")}</button>`);
@@ -224,7 +229,21 @@
         <div class="muted small">${k.n} Karten · ${k.pct}% gewusst${nx ? ` · ${esc(nx.title)} ${countdown(nx.date)}` : ""}</div>${statBar(k)}</button>`;
     }).join("")}</div>`
       : `<div class="empty"><b>Noch keine Fächer</b>Lege dein erstes Fach an, z. B. Mathe oder Englisch. Claude kann dir Fächer und Karten auch direkt einfügen.<button class="btn primary" data-act="newSubject">${ico("plus")} Fach anlegen</button></div>`;
-    $("#view").innerHTML = head + soonHtml + `<section class="stack"><h2 class="section-title">Deine Fächer</h2>${body}</section>`;
+    const mk = markedCards().length;
+    const markHtml = `<section class="stack"><h2 class="section-title">Markiert</h2><button class="subj marked" data-act="openMarked">
+        <div class="row"><span class="star-ico">${ico("star")}</span><b class="grow">Markierte Karten</b><span class="chip star">${mk}</span>${ico("chevron")}</div>
+        <div class="muted small">${mk ? "Deine besonders wichtigen Karten an einem Ort, auch zum Lernen." : "Noch keine. Tippe beim Lernen oder in einer Karte auf den Stern."}</div></button></section>`;
+    $("#view").innerHTML = head + soonHtml + markHtml + `<section class="stack"><h2 class="section-title">Deine Fächer</h2>${body}</section>`;
+  }
+  function vMarked() {
+    setTop("Markiert", "", `<button class="icon-btn" data-act="back" aria-label="Zurück">${ico("back")}</button>`);
+    const all = markedCards(); const k = stats(all);
+    $("#view").innerHTML = all.length ? `<section class="card hero" style="--c:var(--gold)">
+        <div class="kpis"><div class="kpi"><b>${k.n}</b><span>markiert</span></div><div class="kpi"><b style="color:var(--good)">${k.ok}</b><span>gewusst</span></div><div class="kpi"><b style="color:var(--bad)">${k.bad}</b><span>nicht gewusst</span></div></div>
+        ${statBar(k)}
+        <button class="btn primary block" data-act="learnMarked">${ico("play")} Markierte lernen</button></section>
+      <section class="stack"><h2 class="section-title">Karten</h2><div class="list">${all.map(cardRow).join("")}</div></section>`
+      : `<div class="empty"><b>Noch keine markierten Karten</b>Tippe beim Lernen oben auf der Karte auf den Stern (am PC Taste M) oder öffne eine Karte im Fach und tippe auf „Markieren“.</div>`;
   }
   function examRow(e) {
     const s = subjBy(e.subject) || {}; const k = stats(cardsIn(e.subject, e.key)); const past = e.date && daysUntil(e.date) < 0;
@@ -241,7 +260,7 @@
     return `<button class="item ${hid ? "dim" : ""}" data-act="openCard" data-k="${esc(c.key)}">
       <span class="st ${t}" title="${t === "ok" ? "gewusst" : t === "bad" ? "nicht gewusst" : "neu"}"></span>
       <div class="txt"><div class="prev rich">${fmt(c.front) || '<span class="muted">(nur Bild)</span>'}</div>
-        <div class="chips"><span class="chip plain">${c.type === "qa" ? "Antwort" : c.type === "hint" ? "Tipp" : "Text"}</span>${c.image || c.backImage ? `<span class="chip plain">${ico("image")}</span>` : ""}${ui.subj ? "" : `<span class="chip plain">${esc(s.name || "")}</span>`}${exs.map((e) => `<span class="chip">${esc(e.title)}</span>`).join("")}${hid ? '<span class="chip plain">ausgeblendet</span>' : ""}</div></div></button>`;
+        <div class="chips">${isMarked(c) ? `<span class="chip star">${ico("star")} markiert</span>` : ""}<span class="chip plain">${c.type === "qa" ? "Antwort" : c.type === "hint" ? "Tipp" : "Text"}</span>${c.image || c.backImage ? `<span class="chip plain">${ico("image")}</span>` : ""}${ui.subj ? "" : `<span class="chip plain">${esc(s.name || "")}</span>`}${exs.map((e) => `<span class="chip">${esc(e.title)}</span>`).join("")}${hid ? '<span class="chip plain">ausgeblendet</span>' : ""}</div></div></button>`;
   }
   function vSubject(s) {
     const isLocal = s.src === "local";
@@ -313,7 +332,7 @@
       ${ex.length ? `<div class="field"><span>Gehört zu Klassenarbeit</span><div class="chips">${ex.map((e) => `<button class="tchip ${d.exams.includes(e.key) ? "on" : ""}" data-act="toggleExam" data-k="${esc(e.key)}">${esc(e.title)}</button>`).join("")}</div></div>` : ""}
       <div class="field"><span>Vorschau</span><div class="preview rich" id="cPrev"></div></div>
       <button class="btn primary block" data-act="saveCard">${isNew ? "Karte speichern" : "Speichern"}</button>
-      ${isNew ? `<button class="btn block" data-act="saveCard" data-more="1">Speichern und nächste</button>` : `<button class="btn ghost danger block" data-act="delCard">Karte löschen</button>`}`, "card");
+      ${isNew ? `<button class="btn block" data-act="saveCard" data-more="1">Speichern und nächste</button>` : `${cardBy(d.key) ? `<button class="btn block ${isMarked(d) ? "starred" : ""}" data-act="toggleMark" data-k="${esc(d.key)}">${ico("star")} ${isMarked(d) ? "Markierung entfernen" : "Markieren"}</button>` : ""}<button class="btn ghost danger block" data-act="delCard">Karte löschen</button>`}`, "card");
     updatePreview();
   }
   function imgField(k, label) {
@@ -337,6 +356,7 @@
       ${c.hint && c.type !== "text" ? `<div class="field"><span>Tipp</span><div class="preview rich">${fmt(c.hint)}</div></div>` : ""}
       ${exs.length ? `<div class="chips">${exs.map((e) => `<span class="chip">${esc(e.title)}</span>`).join("")}</div>` : ""}
       <div class="muted small">${p ? `${p.okN || 0}× gewusst, ${p.badN || 0}× nicht gewusst · zuletzt ${p.ok ? "gewusst" : "nicht gewusst"}` : "Noch nicht gelernt"}</div>
+      <button class="btn block ${isMarked(c) ? "starred" : ""}" data-act="toggleMark" data-k="${esc(c.key)}">${ico("star")} ${isMarked(c) ? "Markierung entfernen" : "Markieren"}</button>
       <div class="grid2"><button class="btn" data-act="toggleHide" data-k="${esc(c.key)}">${ico("eye")} ${hid ? "Einblenden" : "Ausblenden"}</button>
       <button class="btn" data-act="resetCard" data-k="${esc(c.key)}" ${p ? "" : "disabled"}>${ico("refresh")} Stand löschen</button></div>
       <div class="muted small">Karten von Claude kannst du hier nicht ändern. Sag Claude einfach, was angepasst werden soll.</div>`, "cardView");
@@ -364,6 +384,7 @@
     let l = cardsIn(cfg.subject, cfg.exam).filter(visible);
     if (cfg.mode === "weak") l = l.filter((c) => status(c) !== "ok");
     if (cfg.mode === "bad") l = l.filter((c) => status(c) === "bad");
+    if (cfg.mode === "marked") l = l.filter(isMarked);
     return l;
   }
   // Not-known cards first, then new ones, then known ones that were learned least often.
@@ -372,7 +393,8 @@
     const l = shuffle(pool(cfg)); l.sort((a, b) => rank(a) - rank(b));
     if (!l.length) { toast(cfg.mode === "all" ? "Keine Karten in dieser Auswahl" : "Alles gewusst! Wähle „Alle“, um zu wiederholen."); return false; }
     const s = subjBy(cfg.subject), e = examBy(cfg.exam);
-    ui.session = { keys: l.map((c) => c.key), i: 0, rev: false, hint: false, ok: 0, bad: 0, again: {}, badKeys: [], total: l.length, title: e ? e.title : s ? s.name : "Alle Fächer", cfg };
+    const title = cfg.mode === "marked" && !s ? "Markiert" : e ? e.title : s ? s.name : "Alle Fächer";
+    ui.session = { keys: l.map((c) => c.key), i: 0, rev: false, hint: false, ok: 0, bad: 0, again: {}, badKeys: [], total: l.length, title, cfg };
     ui.tab = "lernen"; render(); window.scrollTo(0, 0);
     return true;
   }
@@ -390,12 +412,13 @@
         <div class="field"><span>Welche Karten</span><div class="seg">
           <button class="${c.mode === "weak" ? "on" : ""}" data-act="learnMode" data-v="weak">Neu + nicht gewusst</button>
           <button class="${c.mode === "bad" ? "on" : ""}" data-act="learnMode" data-v="bad">Nur nicht gewusst</button>
+          <button class="${c.mode === "marked" ? "on" : ""}" data-act="learnMode" data-v="marked">${ico("star")} Markiert</button>
           <button class="${c.mode === "all" ? "on" : ""}" data-act="learnMode" data-v="all">Alle</button></div></div>
         <div class="kpis"><div class="kpi"><b>${k.neu}</b><span>neu</span></div><div class="kpi"><b style="color:var(--bad)">${k.bad}</b><span>nicht gewusst</span></div><div class="kpi"><b style="color:var(--good)">${k.ok}</b><span>gewusst</span></div></div>
         ${statBar(k)}
         <button class="btn primary block" data-act="startLearn" ${n ? "" : "disabled"}>${ico("play")} ${n} ${n === 1 ? "Karte" : "Karten"} lernen</button>
       </section>
-      <div class="muted small" style="text-align:center">Tipp: Am PC geht es mit der Tastatur: Leertaste = aufdecken, ← = nicht gewusst, → = gewusst.</div>`;
+      <div class="muted small" style="text-align:center">Tipp: Am PC geht es mit der Tastatur: Leertaste = aufdecken, ← = nicht gewusst, → = gewusst, M = markieren.</div>`;
   }
   function vSession() {
     const s = ui.session;
@@ -416,7 +439,7 @@
     const st = status(c);
     $("#view").innerHTML = `<div class="progress-top"><span class="num">${Math.min(s.i + 1, s.keys.length)} / ${s.keys.length}</span><div class="bar"><i style="width:${(s.i / s.keys.length) * 100}%"></i></div><span class="num" style="color:var(--good)">${s.ok}</span><span class="num" style="color:var(--bad)">${s.bad}</span></div>
       <div class="flash ${c.type === "text" ? "textcard" : ""}" ${c.type === "qa" && !s.rev ? 'data-act="reveal" role="button" tabindex="0"' : ""}>
-        <div class="meta"><span class="chip" style="background:color-mix(in srgb, ${esc(sub.color || "#f97316")} 22%, transparent);color:${esc(sub.color || "")}">${esc(sub.name || "")}</span>${st === "bad" ? '<span class="chip bad">zuletzt nicht gewusst</span>' : st === "new" ? '<span class="chip plain">neu</span>' : ""}</div>
+        <div class="meta"><span class="chip" style="background:color-mix(in srgb, ${esc(sub.color || "#f97316")} 22%, transparent);color:${esc(sub.color || "")}">${esc(sub.name || "")}</span>${st === "bad" ? '<span class="chip bad">zuletzt nicht gewusst</span>' : st === "new" ? '<span class="chip plain">neu</span>' : ""}${starBtn(c, "push")}</div>
         <div class="front rich">${fmt(c.front)}</div>${img(c.image)}
         ${s.hint && c.hint ? `<div class="side hint"><h4>Tipp</h4><div class="rich">${fmt(c.hint)}</div></div>` : ""}
         ${showBack ? `<div class="side"><h4>Antwort</h4><div class="rich">${fmt(c.back)}</div>${img(c.backImage)}</div>` : ""}
@@ -453,6 +476,7 @@
     else if ((e.key === "ArrowLeft" || e.key === "1") && !needReveal) answer(false);
     else if ((e.key === "ArrowRight" || e.key === "2") && !needReveal) answer(true);
     else if (e.key.toLowerCase() === "t" && c.hint) A.showHint();
+    else if (e.key.toLowerCase() === "m") A.toggleMark({ dataset: { k: c.key } });
   });
 
   // ---------- TERMINE ----------
@@ -599,6 +623,16 @@
     // learning
     quickLearn: () => { ui.tab = "lernen"; render(); window.scrollTo(0, 0); },
     learnFrom: (el) => { closeSheet(); ui.learn = { subject: el.dataset.s || "", exam: el.dataset.e || "", mode: "weak" }; if (!startSession(ui.learn)) { ui.learn.mode = "all"; startSession(ui.learn); } },
+    toggleMark: (el) => {
+      const k = el.dataset.k; const m = S.marked || (S.marked = []);
+      const on = !m.includes(k); S.marked = on ? [...m, k] : m.filter((x) => x !== k);
+      save(true); toast(on ? "Karte markiert" : "Markierung entfernt");
+      if (ui.sheetKind === "cardView") { const c = cardBy(k); if (c) cardView(c); }
+      else if (ui.sheetKind === "card" && ui.draft) cardSheet();
+      render();
+    },
+    openMarked: () => { ui.subj = "@marked"; render(); window.scrollTo(0, 0); },
+    learnMarked: () => { ui.learn = { subject: "", exam: "", mode: "marked" }; startSession(ui.learn); },
     learnMode: (el) => { ui.learn.mode = el.dataset.v; render(); },
     startLearn: () => startSession(ui.learn),
     reveal: () => { if (!ui.session) return; ui.session.rev = true; render(); },
