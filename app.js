@@ -113,7 +113,7 @@
       const ex = Array.isArray(c.exams) ? c.exams : c.exam ? [c.exam] : [];
       out.cards.push({
         key: `rc:${sid}:${c.id}`, id: c.id, subject: sk, type: TYPES[c.type] ? c.type : c.back ? "qa" : c.hint ? "hint" : "text",
-        front: c.front || "", back: c.back || "", hint: c.hint || "", image: c.image || "", backImage: c.backImage || "",
+        front: c.front || "", back: c.back || "", hint: c.hint || "", image: c.image || "", backImage: c.backImage || "", explain: c.explain || "",
         exams: ex.map((e) => `rx:${sid}:${e}`), src: "repo"
       });
     }
@@ -350,6 +350,7 @@
       ${imgField("image", "Bild zur " + (d.type === "text" ? "Karte" : "Frage"))}
       ${d.type === "qa" ? `<label class="field"><span>Antwort</span><textarea data-in="draft" data-k="back" placeholder="z. B. $x = -\\frac{p}{2} \\pm \\sqrt{(\\frac{p}{2})^2 - q}$">${esc(d.back)}</textarea></label>${imgField("backImage", "Bild zur Antwort")}` : ""}
       ${d.type !== "text" ? `<label class="field"><span>${d.type === "hint" ? "Tipp" : "Tipp (optional)"}</span><textarea data-in="draft" data-k="hint" placeholder="Ein Hinweis, der nicht gleich alles verrät">${esc(d.hint)}</textarea></label>` : ""}
+      ${d.type !== "text" ? `<label class="field"><span>Erklärung / Rechenweg (optional)</span><textarea data-in="draft" data-k="explain" placeholder="Wie kommt man drauf? Allgemeine Formel und Schritte">${esc(d.explain || "")}</textarea></label>` : ""}
       <div class="muted small">Formeln mit Dollarzeichen: <code>$x^2 + y^2 = r^2$</code>, abgesetzt mit <code>$$…$$</code>. Fett mit <code>**Wort**</code>.</div>
       ${ex.length ? `<div class="field"><span>Gehört zu Klassenarbeit</span><div class="chips">${ex.map((e) => `<button class="tchip ${d.exams.includes(e.key) ? "on" : ""}" data-act="toggleExam" data-k="${esc(e.key)}">${esc(e.title)}</button>`).join("")}</div></div>` : ""}
       <div class="field"><span>Vorschau</span><div class="preview rich" id="cPrev"></div></div>
@@ -366,7 +367,7 @@
   function updatePreview() {
     const el = $("#cPrev"); if (!el || !ui.draft) return;
     const d = ui.draft;
-    el.innerHTML = `<div style="font-weight:600">${fmt(d.front) || '<span class="muted">…</span>'}</div>${d.type === "qa" && d.back ? `<div style="border-top:1px dashed var(--line);margin-top:8px;padding-top:8px">${fmt(d.back)}</div>` : ""}${d.hint && d.type !== "text" ? `<div style="margin-top:8px;color:var(--gold)">Tipp: ${fmt(d.hint)}</div>` : ""}`;
+    el.innerHTML = `<div style="font-weight:600">${fmt(d.front) || '<span class="muted">…</span>'}</div>${d.type === "qa" && d.back ? `<div style="border-top:1px dashed var(--line);margin-top:8px;padding-top:8px">${fmt(d.back)}</div>` : ""}${d.hint && d.type !== "text" ? `<div style="margin-top:8px;color:var(--gold)">Tipp: ${fmt(d.hint)}</div>` : ""}${d.explain && d.type !== "text" ? `<div style="border-top:1px dashed var(--line);margin-top:8px;padding-top:8px">${fmt(d.explain)}</div>` : ""}`;
     math(el);
   }
   function cardView(c) {
@@ -376,6 +377,7 @@
       <div class="preview rich" style="font-weight:600;font-size:18px">${fmt(c.front)}</div>${img(c.image)}
       ${c.type === "qa" ? `<div class="field"><span>Antwort</span><div class="preview rich">${fmt(c.back)}</div>${img(c.backImage)}</div>` : ""}
       ${c.hint && c.type !== "text" ? `<div class="field"><span>Tipp</span><div class="preview rich">${fmt(c.hint)}</div></div>` : ""}
+      ${c.explain && c.type !== "text" ? `<div class="field"><span>Erklärung &amp; Rechenweg</span><div class="preview rich explain">${fmt(c.explain)}</div></div>` : ""}
       ${exs.length ? `<div class="chips">${exs.map((e) => `<span class="chip">${esc(e.title)}</span>`).join("")}</div>` : ""}
       <div class="muted small">${p ? `${p.okN || 0}× gewusst, ${p.badN || 0}× nicht gewusst · zuletzt ${p.ok ? "gewusst" : "nicht gewusst"}` : "Noch nicht gelernt"}</div>
       ${noteBox(noteOf(c).q, noteLabels(c)[0])}${noteBox(noteOf(c).a, noteLabels(c)[1])}
@@ -468,6 +470,7 @@
         ${noteBox(noteOf(c).q, noteLabels(c)[0])}
         ${s.hint && c.hint ? `<div class="side hint"><h4>Tipp</h4><div class="rich">${fmt(c.hint)}</div></div>` : ""}
         ${showBack ? `<div class="side"><h4>Antwort</h4><div class="rich">${fmt(c.back)}</div>${img(c.backImage)}</div>` : ""}
+        ${c.explain && (showBack || (c.type === "hint" && s.hint)) ? `<div class="side explain"><h4>Erklärung &amp; Rechenweg</h4><div class="rich">${fmt(c.explain)}</div></div>` : ""}
         ${c.type === "text" || (c.type === "qa" && s.rev) || (c.type === "hint" && s.hint) ? noteBox(noteOf(c).a, noteLabels(c)[1]) : ""}
         ${c.type === "qa" && !s.rev ? '<div class="tap">Tippen zum Aufdecken</div>' : ""}
       </div>`;
@@ -566,6 +569,7 @@
       if (c.hint && c.type !== "text") o.hint = c.hint;
       if (c.image) o.image = c.image;
       if (c.backImage && c.type === "qa") o.backImage = c.backImage;
+      if (c.explain && c.type !== "text") o.explain = c.explain;
       const ex = c.exams.map(exId).filter(Boolean); if (ex.length) o.exams = ex;
       subjFile(c.subject).cards.push(o);
     }
@@ -573,7 +577,7 @@
   }
 
   // ---------- actions ----------
-  const blankCard = (subject, exam) => ({ key: uid(), subject, type: "qa", front: "", back: "", hint: "", image: "", backImage: "", exams: exam ? [exam] : [], src: "local" });
+  const blankCard = (subject, exam) => ({ key: uid(), subject, type: "qa", front: "", back: "", hint: "", image: "", backImage: "", explain: "", exams: exam ? [exam] : [], src: "local" });
   const A = {
     back: () => { ui.subj = ""; render(); window.scrollTo(0, 0); },
     openSubject: (el) => { ui.subj = el.dataset.k; ui.cardFilter = ""; render(); window.scrollTo(0, 0); },
@@ -625,12 +629,12 @@
     toggleExam: (el) => { const k = el.dataset.k; const d = ui.draft; d.exams = d.exams.includes(k) ? d.exams.filter((x) => x !== k) : [...d.exams, k]; el.classList.toggle("on"); },
     dropImg: (el) => { ui.draft[el.dataset.k] = ""; cardSheet(); },
     saveCard: (el) => {
-      const d = ui.draft; d.front = d.front.trim(); d.back = (d.back || "").trim(); d.hint = (d.hint || "").trim();
+      const d = ui.draft; d.front = d.front.trim(); d.back = (d.back || "").trim(); d.hint = (d.hint || "").trim(); d.explain = (d.explain || "").trim();
       if (!d.front && !d.image) { toast(d.type === "text" ? "Schreib einen Text auf die Karte" : "Schreib eine Frage auf die Karte"); return; }
       if (d.type === "qa" && !d.back && !d.backImage) { toast("Die Karte braucht eine Antwort"); return; }
       if (d.type === "hint" && !d.hint) { toast("Die Karte braucht einen Tipp"); return; }
       if (d.type !== "qa") { d.back = ""; d.backImage = ""; }
-      if (d.type === "text") d.hint = "";
+      if (d.type === "text") { d.hint = ""; d.explain = ""; }
       const valid = examsOf(d.subject).map((e) => e.key); d.exams = d.exams.filter((x) => valid.includes(x));
       const i = S.cards.findIndex((c) => c.key === d.key); if (i >= 0) S.cards[i] = d; else S.cards.push(d);
       save(true);
