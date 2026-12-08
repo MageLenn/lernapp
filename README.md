@@ -59,6 +59,7 @@ Felder:
 - Klassenarbeit: `id` (eindeutig im Fach), `title`, `date` (`JJJJ-MM-TT`), `topic`
 - Karte: `id` (eindeutig im Fach, nie ändern), `type`:
   - `qa`: `front` (Frage) + `back` (Antwort), optional `hint`, `image`, `backImage`
+  - `explain` (optional bei `qa` und `hint`): ausführliche Erklärung mit allgemeiner Formel und Rechenweg, erscheint unter der Antwort bzw. dem Tipp
   - `hint`: `front` (Frage) + `hint` (Tipp), optional `image`
   - `text`: nur `front` (Text oder Wort), optional `image`
 - `exams`: Liste von Klassenarbeits-ids aus demselben Fach (optional)
