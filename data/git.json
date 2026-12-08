@@ -586,7 +586,8 @@
    "hint": "Jede Leitung kann 0 oder 1 sein → 2 Möglichkeiten pro Leitung.",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$\\text{Speicher} = 2^{n}\\ \\text{Byte}$$\nn = Anzahl Adressleitungen. Jede Leitung ist 0 oder 1, also verdoppelt jede Leitung die Zahl der Adressen. Bei 1 Byte pro Adresse ist das Ergebnis direkt in Byte.\n**In Binär-Präfixe umrechnen:** Exponent in „Rest + 10er-Stufe“ zerlegen:\n$$2^{n} = 2^{\\,n - 10k} \\cdot 2^{10k}$$\nmit $2^{10}$ = Ki, $2^{20}$ = Mi, $2^{30}$ = Gi, $2^{40}$ = Ti. Nimm die größte Stufe, die noch in n passt.\n**Beispiel:** 10 Leitungen → $2^{10} = 1024$ Byte = 1 KiB"
   },
   {
    "id": "g064",
@@ -596,7 +597,8 @@
    "hint": "$2^{30}$ = 1 Gi, also $2^{32} = 2^2 \\cdot 2^{30}$",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$\\text{Speicher} = 2^{n}\\ \\text{Byte}$$\nn = Anzahl Adressleitungen. Jede Leitung ist 0 oder 1, also verdoppelt jede Leitung die Zahl der Adressen. Bei 1 Byte pro Adresse ist das Ergebnis direkt in Byte.\n**In Binär-Präfixe umrechnen:** Exponent in „Rest + 10er-Stufe“ zerlegen:\n$$2^{n} = 2^{\\,n - 10k} \\cdot 2^{10k}$$\nmit $2^{10}$ = Ki, $2^{20}$ = Mi, $2^{30}$ = Gi, $2^{40}$ = Ti. Nimm die größte Stufe, die noch in n passt.\n**Rechenweg**\n1. Formel: $2^{32}$ Byte\n2. Zerlegen: $32 = 2 + 30$, also $2^{32} = 2^{2} \\cdot 2^{30}$\n3. $2^{2} = 4$ und $2^{30}$ = 1 Gi\n4. Ergebnis: **4 GiB** ($= 4.294.967.296$ Byte)"
   },
   {
    "id": "g065",
@@ -605,7 +607,8 @@
    "back": "$2^{16}$ = 65.536 Byte = **64 KiB**",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$\\text{Speicher} = 2^{n}\\ \\text{Byte}$$\nn = Anzahl Adressleitungen. Jede Leitung ist 0 oder 1, also verdoppelt jede Leitung die Zahl der Adressen. Bei 1 Byte pro Adresse ist das Ergebnis direkt in Byte.\n**In Binär-Präfixe umrechnen:** Exponent in „Rest + 10er-Stufe“ zerlegen:\n$$2^{n} = 2^{\\,n - 10k} \\cdot 2^{10k}$$\nmit $2^{10}$ = Ki, $2^{20}$ = Mi, $2^{30}$ = Gi, $2^{40}$ = Ti. Nimm die größte Stufe, die noch in n passt.\n**Rechenweg**\n1. Formel: $2^{16}$ Byte\n2. Zerlegen: $16 = 6 + 10$, also $2^{16} = 2^{6} \\cdot 2^{10}$\n3. $2^{6} = 64$ und $2^{10}$ = 1 Ki\n4. Ergebnis: **64 KiB** ($= 65.536$ Byte)"
   },
   {
    "id": "g066",
@@ -614,7 +617,8 @@
    "back": "$2^{20}$ = 1.048.576 Byte = **1 MiB**",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$\\text{Speicher} = 2^{n}\\ \\text{Byte}$$\nn = Anzahl Adressleitungen. Jede Leitung ist 0 oder 1, also verdoppelt jede Leitung die Zahl der Adressen. Bei 1 Byte pro Adresse ist das Ergebnis direkt in Byte.\n**In Binär-Präfixe umrechnen:** Exponent in „Rest + 10er-Stufe“ zerlegen:\n$$2^{n} = 2^{\\,n - 10k} \\cdot 2^{10k}$$\nmit $2^{10}$ = Ki, $2^{20}$ = Mi, $2^{30}$ = Gi, $2^{40}$ = Ti. Nimm die größte Stufe, die noch in n passt.\n**Rechenweg**\n1. Formel: $2^{20}$ Byte\n2. Zerlegen: $20 = 0 + 20$, also $2^{20} = 2^{0} \\cdot 2^{20}$\n3. $2^{0} = 1$ und $2^{20}$ = 1 Mi\n4. Ergebnis: **1 MiB** ($= 1.048.576$ Byte)"
   },
   {
    "id": "g067",
@@ -623,7 +627,8 @@
    "back": "$2^{36} = 2^6 \\cdot 2^{30}$ Byte = **64 GiB**",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$\\text{Speicher} = 2^{n}\\ \\text{Byte}$$\nn = Anzahl Adressleitungen. Jede Leitung ist 0 oder 1, also verdoppelt jede Leitung die Zahl der Adressen. Bei 1 Byte pro Adresse ist das Ergebnis direkt in Byte.\n**In Binär-Präfixe umrechnen:** Exponent in „Rest + 10er-Stufe“ zerlegen:\n$$2^{n} = 2^{\\,n - 10k} \\cdot 2^{10k}$$\nmit $2^{10}$ = Ki, $2^{20}$ = Mi, $2^{30}$ = Gi, $2^{40}$ = Ti. Nimm die größte Stufe, die noch in n passt.\n**Rechenweg**\n1. Formel: $2^{36}$ Byte\n2. Zerlegen: $36 = 6 + 30$, also $2^{36} = 2^{6} \\cdot 2^{30}$\n3. $2^{6} = 64$ und $2^{30}$ = 1 Gi\n4. Ergebnis: **64 GiB** ($= 68.719.476.736$ Byte)"
   },
   {
    "id": "g068",
@@ -633,7 +638,8 @@
    "hint": "Schreibe 8 GiB als Zweierpotenz.",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (Rückwärtsrechnung)\n$$n = \\log_2(\\text{Speicher in Byte})$$\nPraktisch: Speicher als Zweierpotenz schreiben, dann Exponenten addieren:\n$$\\text{Zahl} \\cdot \\text{Präfix} = 2^{a} \\cdot 2^{10k} = 2^{a + 10k} \\Rightarrow n = a + 10k$$\n(Ki: k = 1, Mi: k = 2, Gi: k = 3, Ti: k = 4). Ist die Zahl keine Zweierpotenz, auf die nächste Zweierpotenz **aufrunden**.\n**Rechenweg**\n1. 8 = $2^3$, also a = 3\n2. Gi = $2^{30}$, also 10k = 30\n3. $8\\ \\text{GiB} = 2^{3} \\cdot 2^{30} = 2^{33}$ Byte\n4. n = 3 + 30 = **33 Adressleitungen**\n**Probe:** $2^{33} = 8.589.934.592$ Byte = 8 GiB ✓"
   },
   {
    "id": "g069",
@@ -642,7 +648,8 @@
    "back": "32-Bit-Adressen → $2^{32}$ Byte = 4 GiB adressierbar. Mehr Speicher kann nicht angesprochen werden. 64-Bit-Systeme haben diese Grenze praktisch nicht.",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$\\text{Speicher} = 2^{n}\\ \\text{Byte}$$\nn = Anzahl Adressleitungen. Jede Leitung ist 0 oder 1, also verdoppelt jede Leitung die Zahl der Adressen. Bei 1 Byte pro Adresse ist das Ergebnis direkt in Byte.\n**In Binär-Präfixe umrechnen:** Exponent in „Rest + 10er-Stufe“ zerlegen:\n$$2^{n} = 2^{\\,n - 10k} \\cdot 2^{10k}$$\nmit $2^{10}$ = Ki, $2^{20}$ = Mi, $2^{30}$ = Gi, $2^{40}$ = Ti. Nimm die größte Stufe, die noch in n passt.\n**Rechenweg**\n1. 32-Bit-Adressen → n = 32\n2. $2^{32} = 2^{2} \\cdot 2^{30}$ = 4 · 1 Gi\n3. = **4 GiB** (4.294.967.296 Byte). Jede weitere Speicherzelle hätte keine eigene Adresse mehr.\nBei 64 Bit: $2^{64}$ Byte = 16 EiB → praktisch keine Grenze."
   },
   {
    "id": "g070",
@@ -669,7 +676,8 @@
    "back": "b = **bit**, B = **Byte**. 1 Byte = 8 bit → von Byte zu bit **· 8**, von bit zu Byte **: 8**.",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (gilt für jede Umrechnung von Datenmengen)\n$$\\text{Wert in Byte} = \\text{Zahl} \\cdot \\text{Basis}^{\\text{Stufe}}$$\n$$\\text{Ziel} = \\frac{\\text{Zahl} \\cdot \\text{Basis}_A^{\\,\\text{Stufe}_A}}{\\text{Basis}_B^{\\,\\text{Stufe}_B}}$$\n- Dezimal (k, M, G, T): Basis **1000**\n- Binär (Ki, Mi, Gi, Ti): Basis **1024**\n- Stufe: k/Ki = 1, M/Mi = 2, G/Gi = 3, T/Ti = 4\n- bit ↔ Byte: Byte → bit **· 8**, bit → Byte **: 8**\n**Beispiel:** 64 bit : 8 = 8 Byte; 3 Byte · 8 = 24 bit.\n**Merkregel:** kleines b = kleine Einheit (bit), großes B = große Einheit (Byte). Von groß nach klein wird die Zahl größer (· 8)."
   },
   {
    "id": "g073",
@@ -678,7 +686,8 @@
    "back": "100 Mbit/s : 8 = **12,5 MB/s**",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (gilt für jede Umrechnung von Datenmengen)\n$$\\text{Wert in Byte} = \\text{Zahl} \\cdot \\text{Basis}^{\\text{Stufe}}$$\n$$\\text{Ziel} = \\frac{\\text{Zahl} \\cdot \\text{Basis}_A^{\\,\\text{Stufe}_A}}{\\text{Basis}_B^{\\,\\text{Stufe}_B}}$$\n- Dezimal (k, M, G, T): Basis **1000**\n- Binär (Ki, Mi, Gi, Ti): Basis **1024**\n- Stufe: k/Ki = 1, M/Mi = 2, G/Gi = 3, T/Ti = 4\n- bit ↔ Byte: Byte → bit **· 8**, bit → Byte **: 8**\n**Rechenweg**\n1. Präfix bleibt gleich (M → M), es ändert sich nur bit → Byte\n2. bit → Byte heißt **: 8**\n3. $\\frac{100\\ \\text{Mbit/s}}{8} =$ **12,5 MB/s**\n**Merke:** Internet-Tarif in Mbit/s : 8 ≈ echte Download-Geschwindigkeit in MB/s."
   },
   {
    "id": "g074",
@@ -687,7 +696,8 @@
    "back": "1 GiB = $2^{30}$ B = 1.073.741.824 B\n· 8 = **8.589.934.592 bit**",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (gilt für jede Umrechnung von Datenmengen)\n$$\\text{Wert in Byte} = \\text{Zahl} \\cdot \\text{Basis}^{\\text{Stufe}}$$\n$$\\text{Ziel} = \\frac{\\text{Zahl} \\cdot \\text{Basis}_A^{\\,\\text{Stufe}_A}}{\\text{Basis}_B^{\\,\\text{Stufe}_B}}$$\n- Dezimal (k, M, G, T): Basis **1000**\n- Binär (Ki, Mi, Gi, Ti): Basis **1024**\n- Stufe: k/Ki = 1, M/Mi = 2, G/Gi = 3, T/Ti = 4\n- bit ↔ Byte: Byte → bit **· 8**, bit → Byte **: 8**\n**Rechenweg**\n1. GiB ist binär → Basis 1024, Stufe 3\n2. $1 \\cdot 1024^{3} = 1 \\cdot 2^{30} = 1.073.741.824$ Byte\n3. Byte → bit: $\\cdot 8$\n4. $1.073.741.824 \\cdot 8 =$ **8.589.934.592 bit**"
   },
   {
    "id": "g075",
@@ -696,7 +706,8 @@
    "back": "$\\frac{500 \\cdot 10^9}{2^{30}}$ ≈ **465,66 GiB**",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (gilt für jede Umrechnung von Datenmengen)\n$$\\text{Wert in Byte} = \\text{Zahl} \\cdot \\text{Basis}^{\\text{Stufe}}$$\n$$\\text{Ziel} = \\frac{\\text{Zahl} \\cdot \\text{Basis}_A^{\\,\\text{Stufe}_A}}{\\text{Basis}_B^{\\,\\text{Stufe}_B}}$$\n- Dezimal (k, M, G, T): Basis **1000**\n- Binär (Ki, Mi, Gi, Ti): Basis **1024**\n- Stufe: k/Ki = 1, M/Mi = 2, G/Gi = 3, T/Ti = 4\n- bit ↔ Byte: Byte → bit **· 8**, bit → Byte **: 8**\n**Rechenweg**\n1. A = GB (dezimal, Basis 1000, Stufe 3), B = GiB (binär, Basis 1024, Stufe 3)\n2. In Byte: $500 \\cdot 1000^{3} = 500.000.000.000$ Byte\n3. Durch $1024^{3} = 1.073.741.824$ teilen:\n$$\\frac{500 \\cdot 1000^{3}}{1024^{3}} = \\frac{500.000.000.000}{1.073.741.824} \\approx 465{,}66\\ \\text{GiB}$$\n**Merke:** Dezimal → binär wird die Zahl **kleiner** (Teiler 1024 ist größer als 1000)."
   },
   {
    "id": "g076",
@@ -705,7 +716,8 @@
    "back": "$\\frac{2^{40}}{10^{12}}$ ≈ **1,0995 TB**",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (gilt für jede Umrechnung von Datenmengen)\n$$\\text{Wert in Byte} = \\text{Zahl} \\cdot \\text{Basis}^{\\text{Stufe}}$$\n$$\\text{Ziel} = \\frac{\\text{Zahl} \\cdot \\text{Basis}_A^{\\,\\text{Stufe}_A}}{\\text{Basis}_B^{\\,\\text{Stufe}_B}}$$\n- Dezimal (k, M, G, T): Basis **1000**\n- Binär (Ki, Mi, Gi, Ti): Basis **1024**\n- Stufe: k/Ki = 1, M/Mi = 2, G/Gi = 3, T/Ti = 4\n- bit ↔ Byte: Byte → bit **· 8**, bit → Byte **: 8**\n**Rechenweg**\n1. A = TiB (binär, Basis 1024, Stufe 4), B = TB (dezimal, Basis 1000, Stufe 4)\n2. In Byte: $1024^{4} = 1.099.511.627.776$ Byte\n3. Durch $1000^{4} = 10^{12}$ teilen:\n$$\\frac{1 \\cdot 1024^{4}}{1000^{4}} = \\frac{1.099.511.627.776}{1.000.000.000.000} \\approx 1{,}0995\\ \\text{TB}$$\n**Merke:** Binär → dezimal wird die Zahl **größer**."
   },
   {
    "id": "g077",
@@ -715,7 +727,8 @@
    "hint": "Dezimal (10^12) vs. binär (2^40).",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (gilt für jede Umrechnung von Datenmengen)\n$$\\text{Wert in Byte} = \\text{Zahl} \\cdot \\text{Basis}^{\\text{Stufe}}$$\n$$\\text{Ziel} = \\frac{\\text{Zahl} \\cdot \\text{Basis}_A^{\\,\\text{Stufe}_A}}{\\text{Basis}_B^{\\,\\text{Stufe}_B}}$$\n- Dezimal (k, M, G, T): Basis **1000**\n- Binär (Ki, Mi, Gi, Ti): Basis **1024**\n- Stufe: k/Ki = 1, M/Mi = 2, G/Gi = 3, T/Ti = 4\n- bit ↔ Byte: Byte → bit **· 8**, bit → Byte **: 8**\n**Rechenweg**\n1. Hersteller: 2 TB dezimal → $2 \\cdot 1000^{4} = 2.000.000.000.000$ Byte\n2. Windows teilt durch $1024^{4} = 1.099.511.627.776$:\n$$\\frac{2 \\cdot 1000^{4}}{1024^{4}} = \\frac{2.000.000.000.000}{1.099.511.627.776} \\approx 1{,}82\\ \\text{TiB}$$\n3. Windows schreibt „TB“, meint aber TiB → Anzeige 1,82 TB.\n**Merke:** Gleiche Byteanzahl, nur anderer Teiler. Je höher die Stufe, desto größer der Unterschied (k: 2,4 %, M: 4,9 %, G: 7,4 %, T: 10 %)."
   },
   {
    "id": "g078",
@@ -725,7 +738,8 @@
    "hint": "Datenmenge oft in Byte (binär), Datenrate in bit/s (dezimal).",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$t = \\frac{\\text{Datenmenge}}{\\text{Datenrate}} = \\frac{\\text{Zahl}_D \\cdot \\text{Basis}^{\\text{Stufe}} \\cdot 8}{\\text{Zahl}_R \\cdot 1000^{\\text{Stufe}}}\\ \\text{s}$$\n- Datenmenge: Basis 1024 bei KiB/MiB/GiB, 1000 bei kB/MB/GB; **· 8** für Byte → bit\n- Datenrate ist **immer dezimal** (Mbit/s = $10^6$ bit/s, Gbit/s = $10^9$ bit/s)\n- Ist die Rate in Byte/s gegeben, das **· 8 weglassen** (beide in Byte)\n- Wichtig: Oben und unten dieselbe Einheit (bit und bit/s **oder** Byte und Byte/s)\n**Beispiel:** 1 MiB mit 8 Mbit/s → $\\frac{2^{20} \\cdot 8}{8 \\cdot 10^{6}} \\approx 1{,}05$ s"
   },
   {
    "id": "g079",
@@ -734,7 +748,8 @@
    "back": "1. Datenmenge in Byte (GiB → $\\cdot 2^{30}$, MiB → $\\cdot 2^{20}$)\n2. In bit umrechnen ($\\cdot 8$)\n3. Datenrate in bit/s (Mbit/s → $\\cdot 10^6$, Gbit/s → $\\cdot 10^9$)\n4. $t = $ Datenmenge / Datenrate\n5. Runden, ggf. in min + s umrechnen",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$t = \\frac{\\text{Datenmenge}}{\\text{Datenrate}} = \\frac{\\text{Zahl}_D \\cdot \\text{Basis}^{\\text{Stufe}} \\cdot 8}{\\text{Zahl}_R \\cdot 1000^{\\text{Stufe}}}\\ \\text{s}$$\n- Datenmenge: Basis 1024 bei KiB/MiB/GiB, 1000 bei kB/MB/GB; **· 8** für Byte → bit\n- Datenrate ist **immer dezimal** (Mbit/s = $10^6$ bit/s, Gbit/s = $10^9$ bit/s)\n- Ist die Rate in Byte/s gegeben, das **· 8 weglassen** (beide in Byte)\n- Wichtig: Oben und unten dieselbe Einheit (bit und bit/s **oder** Byte und Byte/s)\n**Minuten und Sekunden:** min = ganze Zahl von $\\frac{t}{60}$, s = $t - 60 \\cdot \\text{min}$.\n**Beispiel:** 172 s → 172 : 60 = 2 Rest 52 → 2 min 52 s"
   },
   {
    "id": "g080",
@@ -743,7 +758,8 @@
    "back": "$2{,}6 \\cdot 2^{30}$ B = 2.791.728.742 B\n$\\cdot 8$ = 22.333.829.939 bit\n$$t = \\frac{22.333.829.939\\ \\text{bit}}{5 \\cdot 10^9\\ \\text{bit/s}} \\approx 4{,}47\\ \\text{s}$$",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$t = \\frac{\\text{Datenmenge}}{\\text{Datenrate}} = \\frac{\\text{Zahl}_D \\cdot \\text{Basis}^{\\text{Stufe}} \\cdot 8}{\\text{Zahl}_R \\cdot 1000^{\\text{Stufe}}}\\ \\text{s}$$\n- Datenmenge: Basis 1024 bei KiB/MiB/GiB, 1000 bei kB/MB/GB; **· 8** für Byte → bit\n- Datenrate ist **immer dezimal** (Mbit/s = $10^6$ bit/s, Gbit/s = $10^9$ bit/s)\n- Ist die Rate in Byte/s gegeben, das **· 8 weglassen** (beide in Byte)\n- Wichtig: Oben und unten dieselbe Einheit (bit und bit/s **oder** Byte und Byte/s)\n**Rechenweg**\n1. Datenmenge in Byte: $2{,}6 \\cdot 1024^{3} = 2{,}6 \\cdot 1.073.741.824 \\approx 2.791.728.742$ B\n2. In bit ($\\cdot 8$): $\\approx 22.333.829.939$ bit\n3. Rate in bit/s: $5\\ \\text{Gbit/s} = 5 \\cdot 10^{9}$ bit/s\n4. $t = \\frac{22.333.829.939}{5.000.000.000} \\approx$ **4,47 s**"
   },
   {
    "id": "g081",
@@ -752,7 +768,8 @@
    "back": "$$t = \\frac{2.791.728.742\\ \\text{B}}{533 \\cdot 10^6\\ \\text{B/s}} \\approx 5{,}24\\ \\text{s}$$\n(hier bleibt man in Byte, weil die Rate in Byte/s gegeben ist)",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$t = \\frac{\\text{Datenmenge}}{\\text{Datenrate}} = \\frac{\\text{Zahl}_D \\cdot \\text{Basis}^{\\text{Stufe}} \\cdot 8}{\\text{Zahl}_R \\cdot 1000^{\\text{Stufe}}}\\ \\text{s}$$\n- Datenmenge: Basis 1024 bei KiB/MiB/GiB, 1000 bei kB/MB/GB; **· 8** für Byte → bit\n- Datenrate ist **immer dezimal** (Mbit/s = $10^6$ bit/s, Gbit/s = $10^9$ bit/s)\n- Ist die Rate in Byte/s gegeben, das **· 8 weglassen** (beide in Byte)\n- Wichtig: Oben und unten dieselbe Einheit (bit und bit/s **oder** Byte und Byte/s)\n**Rechenweg**\n1. Rate ist in **Byte/s** → Datenmenge in Byte lassen (kein · 8)\n2. Datenmenge: $2{,}6 \\cdot 1024^{3} \\approx 2.791.728.742$ B\n3. Rate: $533\\ \\text{MByte/s} = 533 \\cdot 10^{6}$ B/s\n4. $t = \\frac{2.791.728.742}{533.000.000} \\approx$ **5,24 s**"
   },
   {
    "id": "g082",
@@ -761,7 +778,8 @@
    "back": "$$t = \\frac{22.333.829.939\\ \\text{bit}}{160 \\cdot 10^9\\ \\text{bit/s}} \\approx 0{,}14\\ \\text{s}$$",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$t = \\frac{\\text{Datenmenge}}{\\text{Datenrate}} = \\frac{\\text{Zahl}_D \\cdot \\text{Basis}^{\\text{Stufe}} \\cdot 8}{\\text{Zahl}_R \\cdot 1000^{\\text{Stufe}}}\\ \\text{s}$$\n- Datenmenge: Basis 1024 bei KiB/MiB/GiB, 1000 bei kB/MB/GB; **· 8** für Byte → bit\n- Datenrate ist **immer dezimal** (Mbit/s = $10^6$ bit/s, Gbit/s = $10^9$ bit/s)\n- Ist die Rate in Byte/s gegeben, das **· 8 weglassen** (beide in Byte)\n- Wichtig: Oben und unten dieselbe Einheit (bit und bit/s **oder** Byte und Byte/s)\n**Rechenweg**\n1. Datenmenge: $2{,}6 \\cdot 1024^{3} \\cdot 8 \\approx 22.333.829.939$ bit\n2. Rate: $160\\ \\text{Gbit/s} = 160 \\cdot 10^{9}$ bit/s\n3. $t = \\frac{22.333.829.939}{160.000.000.000} \\approx$ **0,14 s**"
   },
   {
    "id": "g083",
@@ -771,7 +789,8 @@
    "hint": "Upload-Rate nehmen, nicht Download!",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$t = \\frac{\\text{Datenmenge}}{\\text{Datenrate}} = \\frac{\\text{Zahl}_D \\cdot \\text{Basis}^{\\text{Stufe}} \\cdot 8}{\\text{Zahl}_R \\cdot 1000^{\\text{Stufe}}}\\ \\text{s}$$\n- Datenmenge: Basis 1024 bei KiB/MiB/GiB, 1000 bei kB/MB/GB; **· 8** für Byte → bit\n- Datenrate ist **immer dezimal** (Mbit/s = $10^6$ bit/s, Gbit/s = $10^9$ bit/s)\n- Ist die Rate in Byte/s gegeben, das **· 8 weglassen** (beide in Byte)\n- Wichtig: Oben und unten dieselbe Einheit (bit und bit/s **oder** Byte und Byte/s)\n**Rechenweg**\n1. Datenmenge: $100 \\cdot 1024^{2} = 104.857.600$ B\n2. In bit: $104.857.600 \\cdot 8 = 838.860.800$ bit\n3. Rate (Upload!): $40 \\cdot 10^{6}$ bit/s\n4. $t = \\frac{838.860.800}{40.000.000} = 20{,}97$ s → aufrunden **21 s**\n5. 21 : 60 = 0 Rest 21 → **0 min 21 s**"
   },
   {
    "id": "g084",
@@ -780,7 +799,8 @@
    "back": "$$t = \\frac{1 \\cdot 2^{30} \\cdot 8\\ \\text{bit}}{50{,}02 \\cdot 10^6\\ \\text{bit/s}} \\approx 171{,}7\\ \\text{s} \\rightarrow 172\\ \\text{s}$$\n= **2 min 52 s**",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$t = \\frac{\\text{Datenmenge}}{\\text{Datenrate}} = \\frac{\\text{Zahl}_D \\cdot \\text{Basis}^{\\text{Stufe}} \\cdot 8}{\\text{Zahl}_R \\cdot 1000^{\\text{Stufe}}}\\ \\text{s}$$\n- Datenmenge: Basis 1024 bei KiB/MiB/GiB, 1000 bei kB/MB/GB; **· 8** für Byte → bit\n- Datenrate ist **immer dezimal** (Mbit/s = $10^6$ bit/s, Gbit/s = $10^9$ bit/s)\n- Ist die Rate in Byte/s gegeben, das **· 8 weglassen** (beide in Byte)\n- Wichtig: Oben und unten dieselbe Einheit (bit und bit/s **oder** Byte und Byte/s)\n**Rechenweg**\n1. Datenmenge: $1 \\cdot 1024^{3} = 1.073.741.824$ B\n2. In bit: $\\cdot 8 = 8.589.934.592$ bit\n3. Rate: $50{,}02 \\cdot 10^{6} = 50.020.000$ bit/s\n4. $t = \\frac{8.589.934.592}{50.020.000} \\approx 171{,}73$ s → aufrunden **172 s**\n5. 172 : 60 = 2 Rest 52 → **2 min 52 s**"
   },
   {
    "id": "g085",
@@ -861,7 +881,8 @@
    "back": "PCIe 1.0: 250 MB/s\nPCIe 2.0: 500 MB/s\nPCIe 3.0: ≈ 985 MB/s (≈ 1 GB/s)\nPCIe 4.0: ≈ 1,969 GB/s\nPCIe 5.0: ≈ 3,94 GB/s\n→ jede Generation verdoppelt ungefähr.",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Merkregel:** Start bei PCIe 1.0 mit 250 MB/s pro Lane, jede Generation **· 2**:\n$$\\text{Rate}_{\\text{Gen}} \\approx 250\\ \\text{MB/s} \\cdot 2^{\\,\\text{Gen} - 1}$$\nGen 3: $250 \\cdot 4 = 1000$ MB/s (genau 985), Gen 4: $250 \\cdot 8 = 2000$ (genau 1969), Gen 5: $250 \\cdot 16 = 4000$ (genau 3940). Die kleinen Abweichungen kommen von der Kodierung (8b/10b bzw. 128b/130b)."
   },
   {
    "id": "g094",
@@ -870,7 +891,8 @@
    "back": "$16 \\cdot 0{,}985$ GB/s = **15,76 GB/s**",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$\\text{Datenrate} = \\text{Lanes} \\cdot \\text{Rate pro Lane}$$\n- Lanes = Zahl hinter dem x (x1, x4, x8, x16)\n- Rate pro Lane aus der Tabelle (PCIe 3.0 ≈ 0,985 GB/s, 4.0 ≈ 1,969 GB/s, 5.0 ≈ 3,94 GB/s)\n- Beide Richtungen zusammen: Ergebnis **· 2** (vollduplex)\n**Rechenweg**\n1. x16 → 16 Lanes, PCIe 3.0 → 0,985 GB/s pro Lane\n2. $16 \\cdot 0{,}985\\ \\text{GB/s} =$ **15,76 GB/s** pro Richtung\n3. (Beide Richtungen: 31,52 GB/s)"
   },
   {
    "id": "g095",
@@ -879,7 +901,8 @@
    "back": "$8 \\cdot 1{,}969$ GB/s = **15,752 GB/s**\nFast gleich wie PCIe 3.0 x16 (15,76 GB/s) → halbe Lanes, doppelte Generation. Nicht exakt gleich wegen **gerundeter** Tabellenwerte; „4.0 ist doppelt so schnell“ gilt nur näherungsweise.",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$\\text{Datenrate} = \\text{Lanes} \\cdot \\text{Rate pro Lane}$$\n- Lanes = Zahl hinter dem x (x1, x4, x8, x16)\n- Rate pro Lane aus der Tabelle (PCIe 3.0 ≈ 0,985 GB/s, 4.0 ≈ 1,969 GB/s, 5.0 ≈ 3,94 GB/s)\n- Beide Richtungen zusammen: Ergebnis **· 2** (vollduplex)\n**Rechenweg**\n1. x8 → 8 Lanes, PCIe 4.0 → 1,969 GB/s pro Lane\n2. $8 \\cdot 1{,}969\\ \\text{GB/s} =$ **15,752 GB/s** pro Richtung\n**Merke:** Eine Generation höher verdoppelt die Rate pro Lane → halb so viele Lanes reichen für fast dieselbe Leistung."
   },
   {
    "id": "g096",
@@ -1395,7 +1418,8 @@
    "back": "$$\\text{Effizienz} = \\frac{\\text{Cinebench-MT-Punkte}}{\\text{Leistungsaufnahme (W)}}$$\n$$\\text{Preis/Leistung} = \\frac{\\text{Cinebench-MT-Punkte}}{\\text{Preis in Euro}}$$",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Regel:** „Leistung pro Aufwand“ – immer **Punkte durch das, was es kostet**:\n$$\\text{Kennzahl} = \\frac{\\text{Leistung (Punkte)}}{\\text{Aufwand (W oder Euro)}}$$\nGrößer = besser.\n**Beispiel:** 24.000 Punkte bei 120 W → $\\frac{24000}{120} = 200$ Punkte/W. Kostet die CPU 400 €: $\\frac{24000}{400} = 60$ Punkte/€.\nBeim Vergleich zweier CPUs beide Kennzahlen ausrechnen und die größere nehmen."
   },
   {
    "id": "g153",
@@ -1432,7 +1456,8 @@
    "hint": "64 Bit Busbreite = 8 Byte",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$\\text{Rate} = \\text{Takt} \\cdot \\frac{\\text{Busbreite in bit}}{8} \\cdot \\text{Übertragungen pro Takt}$$\n- Takt in MHz → Ergebnis in MB/s\n- Busbreite meist 64 bit → $\\frac{64}{8} = 8$ Byte\n- SDR: 1 Übertragung pro Takt, DDR: 2 (steigende + fallende Flanke)\n- Ist schon die **Datenrate in MT/s** (bzw. „Datenfrequenz“) gegeben, ist das · 2 schon drin: Rate = MT/s · 8 Byte\n**Beispiel:** DDR mit 200 MHz Takt: $200 \\cdot 8 \\cdot 2 = 3200$ MB/s"
   },
   {
    "id": "g157",
@@ -1441,7 +1466,8 @@
    "back": "$133\\ \\text{MHz} \\cdot \\frac{64\\ \\text{Bit}}{8} = 133 \\cdot 8$ MB/s ≈ **1.066 MB/s** (1,066 GB/s)",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$\\text{Rate} = \\text{Takt} \\cdot \\frac{\\text{Busbreite in bit}}{8} \\cdot \\text{Übertragungen pro Takt}$$\n- Takt in MHz → Ergebnis in MB/s\n- Busbreite meist 64 bit → $\\frac{64}{8} = 8$ Byte\n- SDR: 1 Übertragung pro Takt, DDR: 2 (steigende + fallende Flanke)\n- Ist schon die **Datenrate in MT/s** (bzw. „Datenfrequenz“) gegeben, ist das · 2 schon drin: Rate = MT/s · 8 Byte\n**Rechenweg**\n1. SDRAM → 1 Übertragung pro Takt\n2. $133\\ \\text{MHz} \\cdot \\frac{64}{8} \\cdot 1 = 133 \\cdot 8 = 1064$ MB/s\n3. Der echte Takt ist $133\\tfrac{1}{3}$ MHz → $133{,}33 \\cdot 8 \\approx$ **1.066 MB/s** ≈ 1,066 GB/s"
   },
   {
    "id": "g158",
@@ -1450,7 +1476,8 @@
    "back": "$66 \\cdot 1 \\cdot 64 / 8 = 528$ MB/s",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$\\text{Rate} = \\text{Takt} \\cdot \\frac{\\text{Busbreite in bit}}{8} \\cdot \\text{Übertragungen pro Takt}$$\n- Takt in MHz → Ergebnis in MB/s\n- Busbreite meist 64 bit → $\\frac{64}{8} = 8$ Byte\n- SDR: 1 Übertragung pro Takt, DDR: 2 (steigende + fallende Flanke)\n- Ist schon die **Datenrate in MT/s** (bzw. „Datenfrequenz“) gegeben, ist das · 2 schon drin: Rate = MT/s · 8 Byte\n**Rechenweg**\n1. SDRAM → 1 Übertragung pro Takt\n2. $66\\ \\text{MHz} \\cdot \\frac{64}{8} \\cdot 1 = 66 \\cdot 8 =$ **528 MB/s**"
   },
   {
    "id": "g159",
@@ -1459,7 +1486,8 @@
    "back": "$266 \\cdot 10^6 \\cdot 8$ Byte ≈ **2,1 GB/s**",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$\\text{Rate} = \\text{Takt} \\cdot \\frac{\\text{Busbreite in bit}}{8} \\cdot \\text{Übertragungen pro Takt}$$\n- Takt in MHz → Ergebnis in MB/s\n- Busbreite meist 64 bit → $\\frac{64}{8} = 8$ Byte\n- SDR: 1 Übertragung pro Takt, DDR: 2 (steigende + fallende Flanke)\n- Ist schon die **Datenrate in MT/s** (bzw. „Datenfrequenz“) gegeben, ist das · 2 schon drin: Rate = MT/s · 8 Byte\n**Rechenweg**\n1. „Datenfrequenz“ 266 MHz = schon effektiv (realer Takt 133 MHz · 2)\n2. $266 \\cdot 10^{6}\\ \\tfrac{1}{\\text{s}} \\cdot 8\\ \\text{Byte} = 2.128 \\cdot 10^{6}$ B/s\n3. = 2.128 MB/s ≈ **2,1 GB/s** (Modulname PC-2100)"
   },
   {
    "id": "g160",
@@ -1468,7 +1496,8 @@
    "back": "3200 MT/s (Millionen Übertragungen pro Sekunde, realer Takt 1600 MHz).\n$3200 \\cdot 8$ Byte = **25.600 MB/s** → Bezeichnung **PC4-25600**.",
    "exams": [
     "git"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$\\text{Rate} = \\text{Takt} \\cdot \\frac{\\text{Busbreite in bit}}{8} \\cdot \\text{Übertragungen pro Takt}$$\n- Takt in MHz → Ergebnis in MB/s\n- Busbreite meist 64 bit → $\\frac{64}{8} = 8$ Byte\n- SDR: 1 Übertragung pro Takt, DDR: 2 (steigende + fallende Flanke)\n- Ist schon die **Datenrate in MT/s** (bzw. „Datenfrequenz“) gegeben, ist das · 2 schon drin: Rate = MT/s · 8 Byte\n**Rechenweg**\n1. Zahl hinter DDR4- = Übertragungen pro Sekunde: 3200 MT/s\n2. Realer Takt: $3200 : 2 = 1600$ MHz (DDR)\n3. $3200 \\cdot \\frac{64}{8} = 3200 \\cdot 8 =$ **25.600 MB/s**\n4. Modulname = PC4- + Rate in MB/s → **PC4-25600**\n**Merke:** DDRx-**Zahl** · 8 = PCx-**Zahl**."
   },
   {
    "id": "g161",
@@ -1774,7 +1803,8 @@
    "back": "$$I = \\frac{Q}{t}$$\n$1\\ \\text{A} = \\frac{1\\ \\text{C}}{1\\ \\text{s}}$",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Regel**\n1. Formel aufschreiben und nach der gesuchten Größe umstellen (Formeldreieck: oben = unten · unten)\n2. Alle Werte in **Grundeinheiten** bringen (A, V, Ω, C, J, s; mA → $\\cdot 10^{-3}$, kΩ → $\\cdot 10^{3}$, min → $\\cdot 60$)\n3. Einsetzen, ausrechnen, erst am Ende runden, Einheit dazuschreiben\n**Umstellungen:** $I = \\frac{Q}{t}$, $Q = I \\cdot t$, $t = \\frac{Q}{I}$ (Q oben, I und t unten).\n**Beispiel:** 60 C in 30 s → $I = \\frac{60}{30} = 2$ A"
   },
   {
    "id": "g195",
@@ -1783,7 +1813,8 @@
    "back": "Potentialdifferenz zwischen zwei Punkten = Energie pro Ladung.\n$$U = \\frac{W}{Q}$$\n$1\\ \\text{V} = \\frac{1\\ \\text{J}}{1\\ \\text{C}}$",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Regel**\n1. Formel aufschreiben und nach der gesuchten Größe umstellen (Formeldreieck: oben = unten · unten)\n2. Alle Werte in **Grundeinheiten** bringen (A, V, Ω, C, J, s; mA → $\\cdot 10^{-3}$, kΩ → $\\cdot 10^{3}$, min → $\\cdot 60$)\n3. Einsetzen, ausrechnen, erst am Ende runden, Einheit dazuschreiben\n**Umstellungen:** $U = \\frac{W}{Q}$, $W = U \\cdot Q$, $Q = \\frac{W}{U}$ (W oben, U und Q unten).\n**Beispiel:** 12 J bei 4 C → $U = \\frac{12}{4} = 3$ V"
   },
   {
    "id": "g196",
@@ -1793,7 +1824,8 @@
    "hint": "Minuten in Sekunden umrechnen!",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Regel**\n1. Formel aufschreiben und nach der gesuchten Größe umstellen (Formeldreieck: oben = unten · unten)\n2. Alle Werte in **Grundeinheiten** bringen (A, V, Ω, C, J, s; mA → $\\cdot 10^{-3}$, kΩ → $\\cdot 10^{3}$, min → $\\cdot 60$)\n3. Einsetzen, ausrechnen, erst am Ende runden, Einheit dazuschreiben\n**Rechenweg**\n1. Gesucht I, Formel $I = \\frac{Q}{t}$\n2. t in Sekunden: $2\\ \\text{min} = 2 \\cdot 60 = 120$ s\n3. $I = \\frac{480\\ \\text{C}}{120\\ \\text{s}} =$ **4 A**"
   },
   {
    "id": "g197",
@@ -1802,7 +1834,8 @@
    "back": "$Q = I \\cdot t = 0{,}25\\ \\text{A} \\cdot 40\\ \\text{s} = $ **10 C**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Regel**\n1. Formel aufschreiben und nach der gesuchten Größe umstellen (Formeldreieck: oben = unten · unten)\n2. Alle Werte in **Grundeinheiten** bringen (A, V, Ω, C, J, s; mA → $\\cdot 10^{-3}$, kΩ → $\\cdot 10^{3}$, min → $\\cdot 60$)\n3. Einsetzen, ausrechnen, erst am Ende runden, Einheit dazuschreiben\n**Rechenweg**\n1. Gesucht Q, aus $I = \\frac{Q}{t}$ umgestellt: $Q = I \\cdot t$\n2. $250\\ \\text{mA} = 250 \\cdot 10^{-3} = 0{,}25$ A\n3. $Q = 0{,}25\\ \\text{A} \\cdot 40\\ \\text{s} =$ **10 C**"
   },
   {
    "id": "g198",
@@ -1811,7 +1844,8 @@
    "back": "$U = \\frac{W}{Q} = \\frac{18\\ \\text{J}}{3\\ \\text{C}} = $ **6 V**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Regel**\n1. Formel aufschreiben und nach der gesuchten Größe umstellen (Formeldreieck: oben = unten · unten)\n2. Alle Werte in **Grundeinheiten** bringen (A, V, Ω, C, J, s; mA → $\\cdot 10^{-3}$, kΩ → $\\cdot 10^{3}$, min → $\\cdot 60$)\n3. Einsetzen, ausrechnen, erst am Ende runden, Einheit dazuschreiben\n**Rechenweg**\n1. Gesucht U, Formel $U = \\frac{W}{Q}$\n2. $U = \\frac{18\\ \\text{J}}{3\\ \\text{C}} =$ **6 V**"
   },
   {
    "id": "g199",
@@ -1820,7 +1854,8 @@
    "back": "$W = U \\cdot Q = 24 \\cdot 50 = $ **1200 J = 1,2 kJ**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Regel**\n1. Formel aufschreiben und nach der gesuchten Größe umstellen (Formeldreieck: oben = unten · unten)\n2. Alle Werte in **Grundeinheiten** bringen (A, V, Ω, C, J, s; mA → $\\cdot 10^{-3}$, kΩ → $\\cdot 10^{3}$, min → $\\cdot 60$)\n3. Einsetzen, ausrechnen, erst am Ende runden, Einheit dazuschreiben\n**Rechenweg**\n1. Gesucht W, aus $U = \\frac{W}{Q}$ umgestellt: $W = U \\cdot Q$\n2. $W = 24\\ \\text{V} \\cdot 50\\ \\text{C} = 1200$ J = **1,2 kJ**"
   },
   {
    "id": "g200",
@@ -1829,7 +1864,8 @@
    "back": "$Q = \\frac{W}{U} = \\frac{15750}{75} = 210$ C\n$I = \\frac{Q}{t} = \\frac{210}{30} = $ **7 A**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Regel**\n1. Formel aufschreiben und nach der gesuchten Größe umstellen (Formeldreieck: oben = unten · unten)\n2. Alle Werte in **Grundeinheiten** bringen (A, V, Ω, C, J, s; mA → $\\cdot 10^{-3}$, kΩ → $\\cdot 10^{3}$, min → $\\cdot 60$)\n3. Einsetzen, ausrechnen, erst am Ende runden, Einheit dazuschreiben\n**Rechenweg**\n1. Erst Q, dann I (zwei Formeln hintereinander)\n2. $15{,}75\\ \\text{kJ} = 15{,}75 \\cdot 10^{3} = 15.750$ J\n3. $Q = \\frac{W}{U} = \\frac{15.750\\ \\text{J}}{75\\ \\text{V}} = 210$ C\n4. $I = \\frac{Q}{t} = \\frac{210\\ \\text{C}}{30\\ \\text{s}} =$ **7 A**"
   },
   {
    "id": "g201",
@@ -1847,7 +1883,8 @@
    "back": "Giga G = $10^9$\nMega M = $10^6$\nKilo k = $10^3$\nMilli m = $10^{-3}$\nMikro µ = $10^{-6}$\nNano n = $10^{-9}$\nAchtung: **M** (Mega) ≠ **m** (Milli)!",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$\\text{Wert}_{\\text{neu}} = \\text{Wert}_{\\text{alt}} \\cdot 10^{\\,(\\text{Exponent}_{\\text{alt}} - \\text{Exponent}_{\\text{neu}})}$$\nExponenten: G = 9, M = 6, k = 3, ohne Vorsatz = 0, m = −3, µ = −6, n = −9.\nPro 3er-Schritt das Komma um **3 Stellen** schieben. Zur kleineren Einheit wird die Zahl größer.\n**Beispiel:** 3,3 kΩ in Ω → $10^{3-0} = 10^{3}$ → 3300 Ω"
   },
   {
    "id": "g203",
@@ -1856,7 +1893,8 @@
    "back": "**35 mA**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$\\text{Wert}_{\\text{neu}} = \\text{Wert}_{\\text{alt}} \\cdot 10^{\\,(\\text{Exponent}_{\\text{alt}} - \\text{Exponent}_{\\text{neu}})}$$\nExponenten: G = 9, M = 6, k = 3, ohne Vorsatz = 0, m = −3, µ = −6, n = −9.\nPro 3er-Schritt das Komma um **3 Stellen** schieben. Zur kleineren Einheit wird die Zahl größer.\n**Rechenweg**\n1. Exponent alt: A → 0, Exponent neu: mA → -3\n2. $10^{0 - (-3)} = 10^{3}$, also Komma 3 Stellen nach rechts ($\\cdot 1000$)\n3. Ergebnis: **35 mA**"
   },
   {
    "id": "g204",
@@ -1865,7 +1903,8 @@
    "back": "**4700 Ω**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$\\text{Wert}_{\\text{neu}} = \\text{Wert}_{\\text{alt}} \\cdot 10^{\\,(\\text{Exponent}_{\\text{alt}} - \\text{Exponent}_{\\text{neu}})}$$\nExponenten: G = 9, M = 6, k = 3, ohne Vorsatz = 0, m = −3, µ = −6, n = −9.\nPro 3er-Schritt das Komma um **3 Stellen** schieben. Zur kleineren Einheit wird die Zahl größer.\n**Rechenweg**\n1. Exponent alt: kΩ → 3, Exponent neu: Ω → 0\n2. $10^{3 - (0)} = 10^{3}$, also Komma 3 Stellen nach rechts ($\\cdot 1000$)\n3. Ergebnis: **4700 Ω**"
   },
   {
    "id": "g205",
@@ -1874,7 +1913,8 @@
    "back": "**0,82 mA** = **0,00082 A**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$\\text{Wert}_{\\text{neu}} = \\text{Wert}_{\\text{alt}} \\cdot 10^{\\,(\\text{Exponent}_{\\text{alt}} - \\text{Exponent}_{\\text{neu}})}$$\nExponenten: G = 9, M = 6, k = 3, ohne Vorsatz = 0, m = −3, µ = −6, n = −9.\nPro 3er-Schritt das Komma um **3 Stellen** schieben. Zur kleineren Einheit wird die Zahl größer.\n**Rechenweg**\n1. µA → mA: $10^{-6 - (-3)} = 10^{-3}$ → Komma 3 Stellen nach links: **0,82 mA**\n2. µA → A: $10^{-6 - 0} = 10^{-6}$ → Komma 6 Stellen nach links: **0,00082 A**"
   },
   {
    "id": "g206",
@@ -1883,7 +1923,8 @@
    "back": "**2200 kΩ**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$\\text{Wert}_{\\text{neu}} = \\text{Wert}_{\\text{alt}} \\cdot 10^{\\,(\\text{Exponent}_{\\text{alt}} - \\text{Exponent}_{\\text{neu}})}$$\nExponenten: G = 9, M = 6, k = 3, ohne Vorsatz = 0, m = −3, µ = −6, n = −9.\nPro 3er-Schritt das Komma um **3 Stellen** schieben. Zur kleineren Einheit wird die Zahl größer.\n**Rechenweg**\n1. Exponent alt: MΩ → 6, Exponent neu: kΩ → 3\n2. $10^{6 - (3)} = 10^{3}$, also Komma 3 Stellen nach rechts ($\\cdot 1000$)\n3. Ergebnis: **2200 kΩ**"
   },
   {
    "id": "g207",
@@ -1892,7 +1933,8 @@
    "back": "**54,5 mA**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel**\n$$\\text{Wert}_{\\text{neu}} = \\text{Wert}_{\\text{alt}} \\cdot 10^{\\,(\\text{Exponent}_{\\text{alt}} - \\text{Exponent}_{\\text{neu}})}$$\nExponenten: G = 9, M = 6, k = 3, ohne Vorsatz = 0, m = −3, µ = −6, n = −9.\nPro 3er-Schritt das Komma um **3 Stellen** schieben. Zur kleineren Einheit wird die Zahl größer.\n**Rechenweg**\n1. Exponent alt: A → 0, Exponent neu: mA → -3\n2. $10^{0 - (-3)} = 10^{3}$, also Komma 3 Stellen nach rechts ($\\cdot 1000$)\n3. Ergebnis: **54,5 mA**"
   },
   {
    "id": "g208",
@@ -1902,7 +1944,8 @@
    "hint": "Dreieck: U oben, R und I unten.",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (Ohmsches Gesetz)\n$$U = R \\cdot I$$\n$$I = \\frac{U}{R}$$\n$$R = \\frac{U}{I}$$\nFormeldreieck: **U oben**, R und I unten. Gesuchte Größe zuhalten, der Rest zeigt die Rechnung.\nVorher in Grundeinheiten umrechnen (kΩ → $\\cdot 1000$, mA → $: 1000$), dann ist das Ergebnis in V, A oder Ω.\n**Beispiel:** 9 V an 450 Ω → $I = \\frac{9}{450} = 0{,}02$ A = 20 mA"
   },
   {
    "id": "g209",
@@ -1920,7 +1963,8 @@
    "back": "$R_1 = \\frac{2}{0{,}01} = 200\\ \\Omega$, $R_2 = \\frac{4}{0{,}03} \\approx 133{,}3\\ \\Omega$\nR ist nicht konstant → **nicht ohmsch**.",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (Ohmsches Gesetz)\n$$U = R \\cdot I$$\n$$I = \\frac{U}{R}$$\n$$R = \\frac{U}{I}$$\nFormeldreieck: **U oben**, R und I unten. Gesuchte Größe zuhalten, der Rest zeigt die Rechnung.\nVorher in Grundeinheiten umrechnen (kΩ → $\\cdot 1000$, mA → $: 1000$), dann ist das Ergebnis in V, A oder Ω.\n**Regel:** Ohmsch heißt, $R = \\frac{U}{I}$ ist bei **jedem** Messpunkt gleich.\n**Rechenweg**\n1. $10\\ \\text{mA} = 0{,}01$ A, $30\\ \\text{mA} = 0{,}03$ A\n2. $R_1 = \\frac{2\\ \\text{V}}{0{,}01\\ \\text{A}} = 200\\ \\Omega$\n3. $R_2 = \\frac{4\\ \\text{V}}{0{,}03\\ \\text{A}} \\approx 133{,}3\\ \\Omega$\n4. $200 \\neq 133{,}3$ → **nicht ohmsch**\n(Bei ohmsch müsste doppelte Spannung den doppelten Strom geben: 20 mA statt 30 mA.)"
   },
   {
    "id": "g211",
@@ -1929,7 +1973,8 @@
    "back": "$U = 3300\\ \\Omega \\cdot 0{,}006\\ \\text{A} = $ **19,8 V**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (Ohmsches Gesetz)\n$$U = R \\cdot I$$\n$$I = \\frac{U}{R}$$\n$$R = \\frac{U}{I}$$\nFormeldreieck: **U oben**, R und I unten. Gesuchte Größe zuhalten, der Rest zeigt die Rechnung.\nVorher in Grundeinheiten umrechnen (kΩ → $\\cdot 1000$, mA → $: 1000$), dann ist das Ergebnis in V, A oder Ω.\n**Rechenweg**\n1. Gesucht U → $U = R \\cdot I$\n2. $3{,}3\\ \\text{k}\\Omega = 3300\\ \\Omega$, $6\\ \\text{mA} = 0{,}006$ A\n3. $U = 3300 \\cdot 0{,}006 =$ **19,8 V**"
   },
   {
    "id": "g212",
@@ -1939,7 +1984,8 @@
    "hint": "Erst am Ende runden!",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (Ohmsches Gesetz)\n$$U = R \\cdot I$$\n$$I = \\frac{U}{R}$$\n$$R = \\frac{U}{I}$$\nFormeldreieck: **U oben**, R und I unten. Gesuchte Größe zuhalten, der Rest zeigt die Rechnung.\nVorher in Grundeinheiten umrechnen (kΩ → $\\cdot 1000$, mA → $: 1000$), dann ist das Ergebnis in V, A oder Ω.\n**Rechenweg**\n1. Gesucht I → $I = \\frac{U}{R}$\n2. $I = \\frac{12\\ \\text{V}}{680\\ \\Omega} = 0{,}017647$ A\n3. In mA ($\\cdot 1000$): ≈ **17,6 mA**"
   },
   {
    "id": "g213",
@@ -1948,7 +1994,8 @@
    "back": "$I = \\frac{24}{1200} = 0{,}02$ A = **20 mA**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (Ohmsches Gesetz)\n$$U = R \\cdot I$$\n$$I = \\frac{U}{R}$$\n$$R = \\frac{U}{I}$$\nFormeldreieck: **U oben**, R und I unten. Gesuchte Größe zuhalten, der Rest zeigt die Rechnung.\nVorher in Grundeinheiten umrechnen (kΩ → $\\cdot 1000$, mA → $: 1000$), dann ist das Ergebnis in V, A oder Ω.\n**Rechenweg**\n1. Gesucht I → $I = \\frac{U}{R}$\n2. $1{,}2\\ \\text{k}\\Omega = 1200\\ \\Omega$\n3. $I = \\frac{24}{1200} = 0{,}02$ A = **20 mA**"
   },
   {
    "id": "g214",
@@ -1957,7 +2004,8 @@
    "back": "$R = \\frac{5}{0{,}01} = $ **500 Ω**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (Ohmsches Gesetz)\n$$U = R \\cdot I$$\n$$I = \\frac{U}{R}$$\n$$R = \\frac{U}{I}$$\nFormeldreieck: **U oben**, R und I unten. Gesuchte Größe zuhalten, der Rest zeigt die Rechnung.\nVorher in Grundeinheiten umrechnen (kΩ → $\\cdot 1000$, mA → $: 1000$), dann ist das Ergebnis in V, A oder Ω.\n**Rechenweg**\n1. Gesucht R → $R = \\frac{U}{I}$\n2. $10\\ \\text{mA} = 0{,}01$ A\n3. $R = \\frac{5}{0{,}01} =$ **500 Ω**"
   },
   {
    "id": "g215",
@@ -1966,7 +2014,8 @@
    "back": "$U = 330 \\cdot 0{,}015 = $ **4,95 V**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (Ohmsches Gesetz)\n$$U = R \\cdot I$$\n$$I = \\frac{U}{R}$$\n$$R = \\frac{U}{I}$$\nFormeldreieck: **U oben**, R und I unten. Gesuchte Größe zuhalten, der Rest zeigt die Rechnung.\nVorher in Grundeinheiten umrechnen (kΩ → $\\cdot 1000$, mA → $: 1000$), dann ist das Ergebnis in V, A oder Ω.\n**Rechenweg**\n1. Gesucht U → $U = R \\cdot I$\n2. $15\\ \\text{mA} = 0{,}015$ A\n3. $U = 330 \\cdot 0{,}015 =$ **4,95 V**"
   },
   {
    "id": "g216",
@@ -1975,7 +2024,8 @@
    "back": "$I = \\frac{12}{220} \\approx$ **54,5 mA**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (Ohmsches Gesetz)\n$$U = R \\cdot I$$\n$$I = \\frac{U}{R}$$\n$$R = \\frac{U}{I}$$\nFormeldreieck: **U oben**, R und I unten. Gesuchte Größe zuhalten, der Rest zeigt die Rechnung.\nVorher in Grundeinheiten umrechnen (kΩ → $\\cdot 1000$, mA → $: 1000$), dann ist das Ergebnis in V, A oder Ω.\n**Rechenweg**\n1. Gesucht I → $I = \\frac{U}{R}$\n2. $I = \\frac{12}{220} = 0{,}054545$ A\n3. In mA: ≈ **54,5 mA**"
   },
   {
    "id": "g217",
@@ -1984,7 +2034,8 @@
    "back": "100 Ω: **0,1 A**; 1 kΩ: **0,01 A** → 10× größerer Widerstand = 10× kleinerer Strom.",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (Ohmsches Gesetz)\n$$U = R \\cdot I$$\n$$I = \\frac{U}{R}$$\n$$R = \\frac{U}{I}$$\nFormeldreieck: **U oben**, R und I unten. Gesuchte Größe zuhalten, der Rest zeigt die Rechnung.\nVorher in Grundeinheiten umrechnen (kΩ → $\\cdot 1000$, mA → $: 1000$), dann ist das Ergebnis in V, A oder Ω.\n**Rechenweg**\n1. Gesucht I → $I = \\frac{U}{R}$\n2. 100 Ω: $I = \\frac{10}{100} =$ **0,1 A** (100 mA)\n3. 1 kΩ = 1000 Ω: $I = \\frac{10}{1000} =$ **0,01 A** (10 mA)\n**Merke:** Bei gleicher Spannung gilt $I \\sim \\frac{1}{R}$: R · 10 → I : 10."
   },
   {
    "id": "g218",
@@ -1993,7 +2044,8 @@
    "back": "$$I_{ges} = I_1 = I_2 = I_3$$\n$$R_{ges} = R_1 + R_2 + R_3$$\n$$U_q = U_1 + U_2 + U_3$$\nMerksatz: **Strom gleich, Spannung teilt sich auf.**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formeln** (Reihenschaltung)\n$$R_{ges} = R_1 + R_2 + \\dots$$\n$$I = \\frac{U_q}{R_{ges}}$$\n$$U_k = R_k \\cdot I$$\nStrom überall gleich, Spannungen teilen sich im Verhältnis der Widerstände auf: $U_k = U_q \\cdot \\frac{R_k}{R_{ges}}$.\n**Probe:** $U_1 + U_2 + \\dots = U_q$\n**Vorgehen:** 1. $R_{ges}$ addieren, 2. I mit dem Ohmschen Gesetz, 3. jede Teilspannung $U_k = R_k \\cdot I$, 4. Probe.\n**Beispiel:** 100 Ω + 200 Ω an 6 V → $R_{ges}$ = 300 Ω, I = 20 mA, $U_1$ = 2 V, $U_2$ = 4 V"
   },
   {
    "id": "g219",
@@ -2002,7 +2054,8 @@
    "back": "$R_{ges} = 1550\\ \\Omega$\n$I = \\frac{12}{1550} \\approx 7{,}74$ mA\n$U_1 \\approx 1{,}70$ V, $U_2 \\approx 2{,}55$ V, $U_3 \\approx 7{,}74$ V (Summe 12 V)",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formeln** (Reihenschaltung)\n$$R_{ges} = R_1 + R_2 + \\dots$$\n$$I = \\frac{U_q}{R_{ges}}$$\n$$U_k = R_k \\cdot I$$\nStrom überall gleich, Spannungen teilen sich im Verhältnis der Widerstände auf: $U_k = U_q \\cdot \\frac{R_k}{R_{ges}}$.\n**Probe:** $U_1 + U_2 + \\dots = U_q$\n**Rechenweg**\n1. $R_{ges} = 220 + 330 + 1000 = 1550\\ \\Omega$\n2. $I = \\frac{12\\ \\text{V}}{1550\\ \\Omega} = 0{,}0077419$ A ≈ **7,74 mA**\n3. $U_1 = 220 \\cdot 0{,}0077419 \\approx 1{,}70$ V\n4. $U_2 = 330 \\cdot 0{,}0077419 \\approx 2{,}55$ V\n5. $U_3 = 1000 \\cdot 0{,}0077419 \\approx 7{,}74$ V\n6. Probe: $1{,}70 + 2{,}55 + 7{,}74 \\approx 12$ V ✓"
   },
   {
    "id": "g220",
@@ -2011,7 +2064,8 @@
    "back": "$R_{ges} = 148\\ \\Omega$, $I = \\frac{12}{148} \\approx$ **81,1 mA**\n$U_1 \\approx 3{,}81$ V, $U_2 \\approx 5{,}51$ V, $U_3 \\approx 2{,}68$ V",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formeln** (Reihenschaltung)\n$$R_{ges} = R_1 + R_2 + \\dots$$\n$$I = \\frac{U_q}{R_{ges}}$$\n$$U_k = R_k \\cdot I$$\nStrom überall gleich, Spannungen teilen sich im Verhältnis der Widerstände auf: $U_k = U_q \\cdot \\frac{R_k}{R_{ges}}$.\n**Probe:** $U_1 + U_2 + \\dots = U_q$\n**Rechenweg**\n1. $R_{ges} = 47 + 68 + 33 = 148\\ \\Omega$\n2. $I = \\frac{12}{148} = 0{,}081081$ A ≈ **81,1 mA**\n3. $U_1 = 47 \\cdot 0{,}081081 \\approx 3{,}81$ V\n4. $U_2 = 68 \\cdot 0{,}081081 \\approx 5{,}51$ V\n5. $U_3 = 33 \\cdot 0{,}081081 \\approx 2{,}68$ V\n6. Probe: $3{,}81 + 5{,}51 + 2{,}68 = 12$ V ✓"
   },
   {
    "id": "g221",
@@ -2020,7 +2074,8 @@
    "back": "$R_2 = 1710 - 820 - 330 = $ **560 Ω**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formeln** (Reihenschaltung)\n$$R_{ges} = R_1 + R_2 + \\dots$$\n$$I = \\frac{U_q}{R_{ges}}$$\n$$U_k = R_k \\cdot I$$\nStrom überall gleich, Spannungen teilen sich im Verhältnis der Widerstände auf: $U_k = U_q \\cdot \\frac{R_k}{R_{ges}}$.\n**Probe:** $U_1 + U_2 + \\dots = U_q$\n**Umgestellt nach einem fehlenden Widerstand:**\n$$R_x = R_{ges} - (\\text{alle bekannten } R)$$\n**Rechenweg**\n1. $R_{ges} = 1{,}71\\ \\text{k}\\Omega = 1710\\ \\Omega$\n2. $R_2 = 1710 - 820 - 330 =$ **560 Ω**\n3. Probe: $820 + 560 + 330 = 1710$ ✓"
   },
   {
    "id": "g222",
@@ -2038,7 +2093,8 @@
    "back": "a) **4,5 V**\nb) **1,5 V** (1,5 + 1,5 − 1,5)",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (Spannungsquellen in Reihe)\n$$U_{ges} = \\sum \\pm U_i$$\nGleich gepolte Zellen **+**, umgepolte Zellen **−** (sie arbeiten gegen die anderen).\n**Rechenweg**\na) $1{,}5 + 1{,}5 + 1{,}5 =$ **4,5 V**\nb) $1{,}5 + 1{,}5 - 1{,}5 =$ **1,5 V**\n**Merke:** Eine umgepolte Zelle hebt nicht nur sich selbst auf, sondern auch eine zweite: Es fehlen $2 \\cdot 1{,}5 = 3$ V."
   },
   {
    "id": "g224",
@@ -2056,7 +2112,8 @@
    "back": "$$U_q = U_1 = U_2 = U_3$$\n$$I_{ges} = I_1 + I_2 + I_3$$\n$$\\frac{1}{R_{ges}} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\frac{1}{R_3}$$\nMerksatz: **Spannung gleich, Strom teilt sich auf.** R_ges ist kleiner als der kleinste Einzelwiderstand.",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formeln** (Parallelschaltung)\n$$\\frac{1}{R_{ges}} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots$$\n$$I_k = \\frac{U}{R_k}$$\n$$I_{ges} = I_1 + I_2 + \\dots$$\nSonderfälle: zwei Widerstände $R_{ges} = \\frac{R_1 \\cdot R_2}{R_1 + R_2}$ („Produkt durch Summe“), n gleiche: $R_{ges} = \\frac{R}{n}$.\nSpannung überall gleich. **Probe:** $R_{ges}$ muss kleiner als der kleinste Einzelwiderstand sein, und $\\frac{U}{R_{ges}} = I_{ges}$.\n**Vorgehen:** 1. Kehrwerte addieren, 2. vom Ergebnis wieder den Kehrwert nehmen (vergessen viele!), 3. Teilströme mit $I_k = \\frac{U}{R_k}$, 4. Probe."
   },
   {
    "id": "g226",
@@ -2065,7 +2122,8 @@
    "back": "$$R_{ges} = \\frac{R_1 \\cdot R_2}{R_1 + R_2}$$\nZwei gleiche: $R_{ges} = \\frac{R}{2}$",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formeln** (Parallelschaltung)\n$$\\frac{1}{R_{ges}} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots$$\n$$I_k = \\frac{U}{R_k}$$\n$$I_{ges} = I_1 + I_2 + \\dots$$\nSonderfälle: zwei Widerstände $R_{ges} = \\frac{R_1 \\cdot R_2}{R_1 + R_2}$ („Produkt durch Summe“), n gleiche: $R_{ges} = \\frac{R}{n}$.\nSpannung überall gleich. **Probe:** $R_{ges}$ muss kleiner als der kleinste Einzelwiderstand sein, und $\\frac{U}{R_{ges}} = I_{ges}$.\n**Herleitung:** $\\frac{1}{R_1} + \\frac{1}{R_2} = \\frac{R_2 + R_1}{R_1 \\cdot R_2}$, Kehrwert davon → $\\frac{R_1 \\cdot R_2}{R_1 + R_2}$.\n**Beispiel:** 300 Ω ∥ 600 Ω → $\\frac{300 \\cdot 600}{900} = 200\\ \\Omega$"
   },
   {
    "id": "g227",
@@ -2074,7 +2132,8 @@
    "back": "$$G = \\frac{1}{R}$$ in Siemens (S). Parallel: $G_{ges} = G_1 + G_2 + G_3$",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formeln** (Parallelschaltung)\n$$\\frac{1}{R_{ges}} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots$$\n$$I_k = \\frac{U}{R_k}$$\n$$I_{ges} = I_1 + I_2 + \\dots$$\nSonderfälle: zwei Widerstände $R_{ges} = \\frac{R_1 \\cdot R_2}{R_1 + R_2}$ („Produkt durch Summe“), n gleiche: $R_{ges} = \\frac{R}{n}$.\nSpannung überall gleich. **Probe:** $R_{ges}$ muss kleiner als der kleinste Einzelwiderstand sein, und $\\frac{U}{R_{ges}} = I_{ges}$.\n**Leitwert:** $G = \\frac{1}{R}$, also ist die Parallel-Formel einfach $G_{ges} = G_1 + G_2 + \\dots$ und $R_{ges} = \\frac{1}{G_{ges}}$.\n**Beispiel:** 1 kΩ → $G = \\frac{1}{1000} = 0{,}001$ S = 1 mS"
   },
   {
    "id": "g228",
@@ -2083,7 +2142,8 @@
    "back": "**500 Ω**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formeln** (Parallelschaltung)\n$$\\frac{1}{R_{ges}} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots$$\n$$I_k = \\frac{U}{R_k}$$\n$$I_{ges} = I_1 + I_2 + \\dots$$\nSonderfälle: zwei Widerstände $R_{ges} = \\frac{R_1 \\cdot R_2}{R_1 + R_2}$ („Produkt durch Summe“), n gleiche: $R_{ges} = \\frac{R}{n}$.\nSpannung überall gleich. **Probe:** $R_{ges}$ muss kleiner als der kleinste Einzelwiderstand sein, und $\\frac{U}{R_{ges}} = I_{ges}$.\n**Rechenweg**\n1. Zwei **gleiche** Widerstände → $R_{ges} = \\frac{R}{n}$\n2. $R_{ges} = \\frac{1000\\ \\Omega}{2} =$ **500 Ω**\n3. Probe mit Produkt durch Summe: $\\frac{1000 \\cdot 1000}{2000} = 500$ ✓"
   },
   {
    "id": "g229",
@@ -2092,7 +2152,8 @@
    "back": "$\\frac{470 \\cdot 1000}{1470} \\approx$ **319,7 Ω**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formeln** (Parallelschaltung)\n$$\\frac{1}{R_{ges}} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots$$\n$$I_k = \\frac{U}{R_k}$$\n$$I_{ges} = I_1 + I_2 + \\dots$$\nSonderfälle: zwei Widerstände $R_{ges} = \\frac{R_1 \\cdot R_2}{R_1 + R_2}$ („Produkt durch Summe“), n gleiche: $R_{ges} = \\frac{R}{n}$.\nSpannung überall gleich. **Probe:** $R_{ges}$ muss kleiner als der kleinste Einzelwiderstand sein, und $\\frac{U}{R_{ges}} = I_{ges}$.\n**Rechenweg**\n1. Zwei Widerstände → Produkt durch Summe\n2. $R_{ges} = \\frac{470 \\cdot 1000}{470 + 1000} = \\frac{470.000}{1470} \\approx$ **319,7 Ω**\n3. Probe: 319,7 Ω < 470 Ω ✓"
   },
   {
    "id": "g230",
@@ -2101,7 +2162,8 @@
    "back": "$I_1 = \\frac{5}{330} \\approx 15{,}15$ mA\n$I_2 = \\frac{5}{680} \\approx 7{,}35$ mA\n$I_{ges} \\approx$ **22,5 mA**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formeln** (Parallelschaltung)\n$$\\frac{1}{R_{ges}} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots$$\n$$I_k = \\frac{U}{R_k}$$\n$$I_{ges} = I_1 + I_2 + \\dots$$\nSonderfälle: zwei Widerstände $R_{ges} = \\frac{R_1 \\cdot R_2}{R_1 + R_2}$ („Produkt durch Summe“), n gleiche: $R_{ges} = \\frac{R}{n}$.\nSpannung überall gleich. **Probe:** $R_{ges}$ muss kleiner als der kleinste Einzelwiderstand sein, und $\\frac{U}{R_{ges}} = I_{ges}$.\n**Rechenweg**\n1. Spannung an beiden = 5 V\n2. $I_1 = \\frac{5}{330} = 0{,}015152$ A ≈ 15,15 mA\n3. $I_2 = \\frac{5}{680} = 0{,}007353$ A ≈ 7,35 mA\n4. $I_{ges} = 15{,}15 + 7{,}35 \\approx$ **22,5 mA**\n5. Probe: $R_{ges} = \\frac{330 \\cdot 680}{1010} \\approx 222{,}2\\ \\Omega$, $\\frac{5}{222{,}2} \\approx 22{,}5$ mA ✓"
   },
   {
    "id": "g231",
@@ -2110,7 +2172,8 @@
    "back": "Durch **470 Ω**: gleiche Spannung, kleinerer Widerstand → $I = U/R$ größer.",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (Ohmsches Gesetz)\n$$U = R \\cdot I$$\n$$I = \\frac{U}{R}$$\n$$R = \\frac{U}{I}$$\nFormeldreieck: **U oben**, R und I unten. Gesuchte Größe zuhalten, der Rest zeigt die Rechnung.\nVorher in Grundeinheiten umrechnen (kΩ → $\\cdot 1000$, mA → $: 1000$), dann ist das Ergebnis in V, A oder Ω.\n**Rechenweg**\n1. Parallel → an beiden liegt **dieselbe** Spannung U\n2. $I = \\frac{U}{R}$: R steht unten → kleiner R = großer I\n3. $\\frac{U}{470} > \\frac{U}{1000}$ → durch **470 Ω** fließt mehr (etwa 2,1-mal so viel, weil $\\frac{1000}{470} \\approx 2{,}13$)"
   },
   {
    "id": "g232",
@@ -2119,7 +2182,8 @@
    "back": "$R_{ges} \\approx 1{,}393$ kΩ\n$I_1 \\approx 10{,}91$ mA, $I_2 \\approx 3{,}53$ mA, $I_3 \\approx 2{,}79$ mA\n$I_{ges} \\approx$ **17,23 mA**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formeln** (Parallelschaltung)\n$$\\frac{1}{R_{ges}} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots$$\n$$I_k = \\frac{U}{R_k}$$\n$$I_{ges} = I_1 + I_2 + \\dots$$\nSonderfälle: zwei Widerstände $R_{ges} = \\frac{R_1 \\cdot R_2}{R_1 + R_2}$ („Produkt durch Summe“), n gleiche: $R_{ges} = \\frac{R}{n}$.\nSpannung überall gleich. **Probe:** $R_{ges}$ muss kleiner als der kleinste Einzelwiderstand sein, und $\\frac{U}{R_{ges}} = I_{ges}$.\n**Rechenweg**\n1. Kehrwerte: $\\frac{1}{2200} + \\frac{1}{6800} + \\frac{1}{8600} = 0{,}00045455 + 0{,}00014706 + 0{,}00011628 = 0{,}00071789\\ \\tfrac{1}{\\Omega}$\n2. Kehrwert nehmen: $R_{ges} = \\frac{1}{0{,}00071789} \\approx 1393\\ \\Omega$ ≈ **1,393 kΩ**\n3. $I_1 = \\frac{24}{2200} \\approx 10{,}91$ mA, $I_2 = \\frac{24}{6800} \\approx 3{,}53$ mA, $I_3 = \\frac{24}{8600} \\approx 2{,}79$ mA\n4. $I_{ges} = 10{,}91 + 3{,}53 + 2{,}79 \\approx$ **17,23 mA**\n5. Probe: $\\frac{24}{1393} \\approx 17{,}23$ mA ✓"
   },
   {
    "id": "g233",
@@ -2128,7 +2192,8 @@
    "back": "An einem Knoten ist die Summe der zufließenden Ströme gleich der Summe der abfließenden Ströme.\n$$\\sum I_{zu} = \\sum I_{ab} \\quad\\text{bzw.}\\quad \\sum I_k = 0$$\nMerksatz: Knotenregel = **Strombilanz**.",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (Knotenregel)\n$$\\sum I_{zu} = \\sum I_{ab}$$\n$$\\Rightarrow\\ I_{x} = \\sum I_{zu} - \\sum I_{ab,\\ \\text{bekannt}}$$\nWas in einen Knoten hineinfließt, muss auch wieder hinaus (Strom geht nicht verloren).\n**Beispiel:** 3 A fließen hinein, 1 A hinaus → der zweite abfließende Strom ist $3 - 1 = 2$ A."
   },
   {
    "id": "g234",
@@ -2137,7 +2202,8 @@
    "back": "In einer geschlossenen Masche ist die Summe aller Spannungen null (Vorzeichen nach Umlaufrichtung).\n$$\\sum U_k = 0 \\quad\\text{z. B.}\\quad U_q - U_1 - U_2 = 0$$\nMerksatz: Maschenregel = **Spannungsbilanz**.",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (Maschenregel)\n$$U_q = U_1 + U_2 + \\dots$$\n$$\\Rightarrow\\ U_{x} = U_q - \\sum U_{\\text{bekannt}}$$\nEinmal im Kreis herum: Was die Quelle liefert, fällt an den Verbrauchern komplett ab.\n**Beispiel:** 9 V Quelle, Abfälle 4 V und 2 V → dritter Abfall $9 - 4 - 2 = 3$ V."
   },
   {
    "id": "g235",
@@ -2146,7 +2212,8 @@
    "back": "$5{,}2 - 1{,}7 - 2{,}1 = $ **1,4 A**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (Knotenregel)\n$$\\sum I_{zu} = \\sum I_{ab}$$\n$$\\Rightarrow\\ I_{x} = \\sum I_{zu} - \\sum I_{ab,\\ \\text{bekannt}}$$\nWas in einen Knoten hineinfließt, muss auch wieder hinaus (Strom geht nicht verloren).\n**Rechenweg**\n1. $\\sum I_{zu} = 5{,}2$ A\n2. Bekannte abfließende Ströme: 1,7 A und 2,1 A\n3. $I_3 = 5{,}2 - 1{,}7 - 2{,}1 =$ **1,4 A**\n4. Probe: $1{,}7 + 2{,}1 + 1{,}4 = 5{,}2$ ✓"
   },
   {
    "id": "g236",
@@ -2155,7 +2222,8 @@
    "back": "$12 - 3{,}5 - 5{,}0 = $ **3,5 V**",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (Maschenregel)\n$$U_q = U_1 + U_2 + \\dots$$\n$$\\Rightarrow\\ U_{x} = U_q - \\sum U_{\\text{bekannt}}$$\nEinmal im Kreis herum: Was die Quelle liefert, fällt an den Verbrauchern komplett ab.\n**Rechenweg**\n1. $U_q = 12$ V\n2. Bekannte Abfälle: 3,5 V und 5,0 V\n3. $U_3 = 12 - 3{,}5 - 5{,}0 =$ **3,5 V**\n4. Probe: $3{,}5 + 5{,}0 + 3{,}5 = 12$ ✓"
   },
   {
    "id": "g237",
@@ -2164,7 +2232,8 @@
    "back": "$$I_1 + I_2 = I_3 + I_4 + I_5$$",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (Knotenregel)\n$$\\sum I_{zu} = \\sum I_{ab}$$\n$$\\Rightarrow\\ I_{x} = \\sum I_{zu} - \\sum I_{ab,\\ \\text{bekannt}}$$\nWas in einen Knoten hineinfließt, muss auch wieder hinaus (Strom geht nicht verloren).\n**Vorgehen:** Alle zufließenden Ströme links, alle abfließenden rechts, dazwischen =.\nHier: zufließend $I_1, I_2$, abfließend $I_3, I_4, I_5$ → $I_1 + I_2 = I_3 + I_4 + I_5$."
   },
   {
    "id": "g238",
@@ -2182,7 +2251,8 @@
    "back": "**3 A** (Knotenregel)",
    "exams": [
     "et"
-   ]
+   ],
+   "explain": "**Allgemeine Formel** (Knotenregel)\n$$\\sum I_{zu} = \\sum I_{ab}$$\n$$\\Rightarrow\\ I_{x} = \\sum I_{zu} - \\sum I_{ab,\\ \\text{bekannt}}$$\nWas in einen Knoten hineinfließt, muss auch wieder hinaus (Strom geht nicht verloren).\n**Rechenweg**\n1. Zufließend: 5 A\n2. Bekannt abfließend: 2 A\n3. $I_x = 5 - 2 =$ **3 A**"
   }
  ]
 }

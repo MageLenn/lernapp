@@ -182,6 +182,9 @@ textarea { padding: 10px 12px; min-height: 80px; resize: vertical; line-height: 
 .flash .side { border-top: 1px dashed var(--line); padding-top: 14px; font-size: 18px; }
 .flash .side h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent-hi); }
 .flash .side.hint h4 { color: var(--gold); }
+.flash .side.explain { font-size: 16px; line-height: 1.55; }
+.flash .side.explain h4 { color: var(--accent); }
+.rich.explain, .flash .side.explain .rich { overflow-x: auto; }
 .flash .tap { margin-top: auto; text-align: center; color: var(--muted); font-size: 13px; }
 .rich { white-space: pre-wrap; word-break: break-word; }
 .rich .katex-display { margin: .4em 0; overflow-x: auto; overflow-y: hidden; }
